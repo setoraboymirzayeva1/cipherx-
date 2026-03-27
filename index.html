@@ -6,914 +6,673 @@
 <title>SecureKit Pro</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
-:root{
+/* ===== THEMES ===== */
+:root {
   --bg:#07090f;--s1:#0d1117;--s2:#161b22;--s3:#21262d;
   --border:#30363d;--accent:#58a6ff;--green:#3fb950;
   --yellow:#e3b341;--red:#f85149;--purple:#bc8cff;
   --orange:#ffa657;--text:#e6edf3;--muted:#8b949e;--r:12px;
 }
+body.theme-blue {
+  --bg:#020c1b;--s1:#0a192f;--s2:#112240;--s3:#1d3461;
+  --border:#1e3a5f;--accent:#64ffda;--green:#64ffda;
+  --yellow:#ffd700;--red:#ff6b6b;--purple:#c792ea;
+  --orange:#ffcb6b;--text:#ccd6f6;--muted:#8892b0;
+}
+body.theme-purple {
+  --bg:#0d0014;--s1:#1a0030;--s2:#240040;--s3:#300055;
+  --border:#4a0080;--accent:#c084fc;--green:#4ade80;
+  --yellow:#fbbf24;--red:#f87171;--purple:#e879f9;
+  --orange:#fb923c;--text:#f3e8ff;--muted:#a78bfa;
+}
+body.theme-green {
+  --bg:#020f06;--s1:#071a0d;--s2:#0d2414;--s3:#123018;
+  --border:#1a4a22;--accent:#4ade80;--green:#86efac;
+  --yellow:#fde047;--red:#f87171;--purple:#c084fc;
+  --orange:#fb923c;--text:#dcfce7;--muted:#6ee7b7;
+}
+body.theme-light {
+  --bg:#f8fafc;--s1:#ffffff;--s2:#f1f5f9;--s3:#e2e8f0;
+  --border:#cbd5e1;--accent:#3b82f6;--green:#22c55e;
+  --yellow:#eab308;--red:#ef4444;--purple:#8b5cf6;
+  --orange:#f97316;--text:#0f172a;--muted:#64748b;
+}
+body.theme-red {
+  --bg:#0f0000;--s1:#1a0000;--s2:#240000;--s3:#300000;
+  --border:#5a0000;--accent:#ff6b6b;--green:#4ade80;
+  --yellow:#fbbf24;--red:#ff4444;--purple:#c084fc;
+  --orange:#fb923c;--text:#ffe4e4;--muted:#fca5a5;
+}
+
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px;}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:70px;transition:background 0.3s,color 0.3s;}
 
 /* Header */
-header{
-  background:linear-gradient(135deg,#0d1117,#161b22);
-  border-bottom:1px solid var(--border);
-  padding:16px 20px;
-  display:flex;align-items:center;justify-content:space-between;
-  position:sticky;top:0;z-index:100;
-}
-.logo{font-size:22px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:10px;}
-.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--purple));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;}
-.logo span.s{color:var(--accent);}
-.logo span.k{color:var(--green);}
-.ver{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);border:1px solid var(--green);padding:3px 8px;border-radius:20px;}
+header{background:var(--s1);border-bottom:1px solid var(--border);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.logo{font-size:20px;font-weight:700;letter-spacing:1px;}
+.logo .s{color:var(--accent);}
+.logo .k{color:var(--green);}
+.hdr-btns{display:flex;gap:8px;align-items:center;}
+.hdr-btn{background:var(--s2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 12px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.hdr-btn:hover{border-color:var(--accent);color:var(--accent);}
 
 /* Bottom Nav */
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:var(--s1);border-top:1px solid var(--border);
-  display:flex;z-index:100;padding:4px 0;
-}
-.bnav{
-  flex:1;border:none;background:transparent;
-  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
-  color:var(--muted);cursor:pointer;padding:8px 4px;
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  transition:color 0.2s;
-}
+.bnav-bar{position:fixed;bottom:0;left:0;right:0;background:var(--s1);border-top:1px solid var(--border);display:flex;z-index:200;padding:2px 0;}
+.bnav{flex:1;border:none;background:transparent;font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:color 0.2s;}
 .bnav.active{color:var(--accent);}
-.bnav-icon{font-size:20px;line-height:1;}
-.bnav-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:1px;display:none;}
-.bnav.active .bnav-dot{display:block;}
+.bnav-ic{font-size:18px;line-height:1;}
 
 /* Pages */
-.page{display:none;padding:16px;max-width:560px;margin:0 auto;}
+.page{display:none;padding:14px;max-width:560px;margin:0 auto;}
 .page.active{display:block;}
-
-/* Page header */
-.pg-head{margin-bottom:20px;}
-.pg-title{font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:2px;}
-.pg-sub{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.pg-title{font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:2px;}
+.pg-sub{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:16px;}
 
 /* Cards */
-.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;}
-.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-.card-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
-.card-badge{font-size:10px;font-family:'JetBrains Mono',monospace;padding:2px 8px;border-radius:4px;}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:background 0.3s;}
+.card-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;}
 
 /* Pills */
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
-.pill{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.pill{padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;}
 .pill.active{border-color:var(--accent);color:var(--accent);background:rgba(88,166,255,0.1);}
-.pill:hover:not(.active){color:var(--text);}
 
 /* Inputs */
 .field{margin-bottom:12px;}
-.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:1.5px;text-transform:uppercase;}
-input[type=text],input[type=password],textarea,select{
-  width:100%;background:var(--s2);border:1px solid var(--border);
-  border-radius:8px;padding:12px 14px;font-size:14px;
-  font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;
-  transition:border-color 0.2s,box-shadow 0.2s;
-}
-input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(88,166,255,0.1);}
-textarea{resize:vertical;min-height:100px;line-height:1.6;}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;letter-spacing:1px;text-transform:uppercase;}
+input[type=text],input[type=password],textarea,select{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:11px 13px;font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;transition:border-color 0.2s;}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);}
+textarea{resize:vertical;min-height:90px;line-height:1.6;}
+select{cursor:pointer;}
+option{background:var(--s2);}
 
 /* Buttons */
-.btn{width:100%;padding:14px;border-radius:10px;border:none;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:0.5px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
-.btn:hover{transform:translateY(-1px);}
+.btn{width:100%;padding:13px;border-radius:10px;border:none;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:0.5px;cursor:pointer;transition:all 0.2s;margin-bottom:8px;}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
 .btn:active{transform:translateY(0);}
 .btn-blue{background:var(--accent);color:#000;}
-.btn-blue:hover{box-shadow:0 4px 20px rgba(88,166,255,0.4);}
 .btn-green{background:var(--green);color:#000;}
-.btn-green:hover{box-shadow:0 4px 20px rgba(63,185,80,0.4);}
 .btn-purple{background:var(--purple);color:#000;}
 .btn-orange{background:var(--orange);color:#000;}
-.btn-row{display:flex;gap:8px;margin-bottom:8px;}
-.btn-row .btn{flex:1;}
-.btn-sm{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;width:auto;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-row{display:flex;gap:8px;}
+.btn-row .btn{flex:1;margin-bottom:0;}
+.btn-sm{padding:7px 13px;border-radius:7px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;width:auto;}
 .btn-sm:hover{border-color:var(--accent);color:var(--accent);}
 
-/* Result */
-.result-box{background:var(--s2);border:1px solid rgba(63,185,80,0.3);border-radius:10px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);word-break:break-all;line-height:1.8;margin-top:10px;display:none;}
-.result-box.show{display:block;}
-.result-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
-
-/* Shift slider */
-.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
-.slider-row label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap;}
+/* Slider */
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.slider-row label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
 input[type=range]{flex:1;height:4px;accent-color:var(--accent);background:var(--border);border:none;padding:0;border-radius:2px;cursor:pointer;}
-.sval{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);width:32px;text-align:center;}
+.sval{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--accent);width:30px;text-align:center;}
 
-/* Password */
-.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
-.chk{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text);}
-.chk input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;}
-.pw-display{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:2px;color:var(--accent);word-break:break-all;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-bottom:10px;}
-.pw-display:hover{border-color:var(--accent);}
-.strength-wrap{margin-bottom:10px;}
-.strength-bar{height:5px;border-radius:3px;background:var(--s3);margin-bottom:6px;overflow:hidden;}
-.strength-fill{height:100%;border-radius:3px;transition:all 0.4s;width:0;}
-.strength-info{display:flex;justify-content:space-between;align-items:center;}
-.strength-txt{font-size:13px;font-weight:700;}
-.strength-pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
-.tips-list{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;line-height:1.8;margin-top:6px;}
+/* Result */
+.result-box{background:var(--s2);border:1px solid rgba(63,185,80,0.3);border-radius:8px;padding:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);word-break:break-all;line-height:1.8;margin-top:10px;display:none;}
+.result-box.show{display:block;}
+.result-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
 
-/* Hash */
-.hash-grid{display:flex;flex-direction:column;gap:8px;}
-.hash-item{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;display:none;}
-.hash-item.show{display:block;}
-.hash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-.hash-name{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--purple);text-transform:uppercase;}
-.hash-bits{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
-.hash-val{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);word-break:break-all;line-height:1.6;}
-
-/* Stego - FIXED */
-.upload-zone{
-  border:2px dashed var(--border);border-radius:12px;
-  padding:32px 20px;text-align:center;cursor:pointer;
-  transition:all 0.2s;background:var(--s2);position:relative;
-  overflow:hidden;
-}
-.upload-zone:hover{border-color:var(--accent);background:rgba(88,166,255,0.05);}
-.upload-zone.has-img{border-color:var(--green);border-style:solid;}
-.upload-zone input[type=file]{
-  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
-}
-.upload-icon{font-size:36px;margin-bottom:8px;}
-.upload-txt{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:4px;}
-.upload-sub{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
-.stego-img-preview{
-  width:100%;border-radius:10px;margin-top:12px;
-  display:none;max-height:200px;object-fit:cover;
-}
-.stego-img-preview.show{display:block;}
-.stego-canvas-out{width:100%;border-radius:10px;margin-top:12px;display:none;}
-.stego-canvas-out.show{display:block;}
-
-/* Info box */
-.info-box{background:rgba(88,166,255,0.07);border:1px solid rgba(88,166,255,0.2);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+/* Info */
+.info-box{background:rgba(88,166,255,0.07);border:1px solid rgba(88,166,255,0.2);border-radius:8px;padding:10px 13px;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px;}
 .info-box b{color:var(--accent);}
 .info-box.green{background:rgba(63,185,80,0.07);border-color:rgba(63,185,80,0.2);}
 .info-box.green b{color:var(--green);}
 
 /* Error */
-.err{font-size:12px;color:var(--red);margin-top:6px;display:none;font-family:'JetBrains Mono',monospace;padding:8px 12px;background:rgba(248,81,73,0.1);border-radius:6px;}
+.err{font-size:12px;color:var(--red);margin-top:6px;display:none;font-family:'JetBrains Mono',monospace;padding:8px;background:rgba(248,81,73,0.1);border-radius:6px;}
 .err.show{display:block;}
 
+/* Password */
+.pw-display{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:2px;color:var(--accent);word-break:break-all;text-align:center;cursor:pointer;margin-bottom:10px;}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.chk{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:600;}
+.chk input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;}
+.strength-bar{height:5px;border-radius:3px;background:var(--s3);margin-bottom:6px;overflow:hidden;}
+.strength-fill{height:100%;border-radius:3px;transition:all 0.4s;width:0;}
+.str-row{display:flex;justify-content:space-between;}
+.str-txt{font-size:13px;font-weight:700;}
+.str-pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
+.str-tips{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;line-height:1.8;margin-top:6px;}
+
+/* Hash */
+.hash-item{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;display:none;}
+.hash-item.show{display:block;}
+.hash-top{display:flex;justify-content:space-between;margin-bottom:6px;}
+.hash-name{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--purple);text-transform:uppercase;}
+.hash-bits{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.hash-val{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);word-break:break-all;line-height:1.6;}
+
+/* QR */
+.qr-wrap{text-align:center;padding:8px 0;}
+
+/* History */
+.hist-item{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color 0.2s;}
+.hist-item:hover{border-color:var(--accent);}
+.hist-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.hist-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;}
+.hb-enc{background:rgba(88,166,255,0.15);color:var(--accent);}
+.hb-dec{background:rgba(63,185,80,0.15);color:var(--green);}
+.hb-hash{background:rgba(188,140,255,0.15);color:var(--purple);}
+.hb-pw{background:rgba(255,166,87,0.15);color:var(--orange);}
+.hb-qr{background:rgba(227,179,65,0.15);color:var(--yellow);}
+.hb-note{background:rgba(248,81,73,0.15);color:var(--red);}
+.hist-time{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.hist-method{font-size:11px;color:var(--muted);margin-bottom:4px;}
+.hist-prev{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0.7;}
+.hist-empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
+
+/* Safe Notes */
+.note-item{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;}
+.note-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.note-title{font-size:15px;font-weight:700;}
+.note-date{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.note-locked{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.note-actions{display:flex;gap:6px;margin-top:8px;}
+.note-empty{text-align:center;padding:40px 20px;color:var(--muted);}
+
+/* Settings - themes */
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.theme-btn{border:2px solid var(--border);border-radius:10px;padding:12px 8px;cursor:pointer;text-align:center;transition:all 0.2s;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;}
+.theme-btn:hover{border-color:var(--accent);}
+.theme-btn.active{border-color:var(--accent);}
+.theme-dot-row{display:flex;gap:4px;justify-content:center;margin-bottom:6px;}
+.td{width:14px;height:14px;border-radius:50%;}
+
+/* Lang selector */
+.lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.lang-btn{border:2px solid var(--border);border-radius:10px;padding:12px 8px;cursor:pointer;text-align:center;transition:all 0.2s;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;background:var(--s2);color:var(--text);}
+.lang-btn:hover{border-color:var(--accent);}
+.lang-btn.active{border-color:var(--accent);color:var(--accent);}
+
 /* Home */
-.home-banner{background:linear-gradient(135deg,rgba(88,166,255,0.15),rgba(188,140,255,0.1));border:1px solid rgba(88,166,255,0.2);border-radius:var(--r);padding:24px;margin-bottom:20px;text-align:center;}
-.home-banner h2{font-size:28px;font-weight:700;margin-bottom:6px;}
-.home-banner p{font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
-.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.tool-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:all 0.25s;text-align:center;}
-.tool-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(88,166,255,0.15);}
-.tool-card:active{transform:translateY(0);}
-.tc-icon{font-size:32px;margin-bottom:10px;}
-.tc-name{font-size:15px;font-weight:700;margin-bottom:4px;}
+.home-banner{background:linear-gradient(135deg,rgba(88,166,255,0.12),rgba(188,140,255,0.08));border:1px solid rgba(88,166,255,0.2);border-radius:var(--r);padding:20px;margin-bottom:16px;text-align:center;}
+.home-banner h2{font-size:26px;font-weight:700;margin-bottom:4px;}
+.home-banner p{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tc{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.tc:hover{border-color:var(--accent);transform:translateY(-2px);}
+.tc-ic{font-size:28px;margin-bottom:6px;}
+.tc-name{font-size:14px;font-weight:700;margin-bottom:3px;}
 .tc-desc{font-size:11px;color:var(--muted);line-height:1.4;}
-.tc-count{display:inline-block;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-top:6px;}
 
 /* Toast */
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--s2);border:1px solid var(--green);color:var(--text);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;transition:transform 0.3s;z-index:999;pointer-events:none;white-space:nowrap;}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--s2);border:1px solid var(--accent);color:var(--text);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;transition:transform 0.3s;z-index:999;pointer-events:none;white-space:nowrap;}
 .toast.show{transform:translateX(-50%) translateY(0);}
 
-/* Cipher info */
-.ci-desc{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;line-height:1.7;padding:10px;background:var(--s2);border-radius:8px;margin-top:10px;}
+/* Divider */
+.divider{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--muted);font-size:11px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">
-    <div class="logo-icon">SK</div>
-    <div><span class="s">Secure</span><span class="k">Kit</span> <span style="font-size:13px;color:var(--muted);font-weight:400">Pro</span></div>
+  <div class="logo"><span class="s">Secure</span><span class="k">Kit</span> <span style="font-size:12px;color:var(--muted);font-weight:400">Pro</span></div>
+  <div class="hdr-btns">
+    <button class="hdr-btn" onclick="goPage('settings')">⚙</button>
   </div>
-  <div class="ver">v2.0</div>
 </header>
 
 <!-- HOME -->
 <div class="page active" id="page-home">
   <div class="home-banner">
     <h2>SecureKit Pro</h2>
-    <p>// kiberxavfsizlik vositalari to'plami</p>
+    <p id="t-subtitle">// kiberxavfsizlik vositalari</p>
   </div>
   <div class="tools-grid">
-    <div class="tool-card" onclick="goPage('cipher')">
-      <div class="tc-icon">🔐</div>
-      <div class="tc-name">Shifrlash</div>
-      <div class="tc-desc">Matnni shifrlash va ochish</div>
-      <div class="tc-count">6 usul</div>
-    </div>
-    <div class="tool-card" onclick="goPage('password')">
-      <div class="tc-icon">🔑</div>
-      <div class="tc-name">Parol</div>
-      <div class="tc-desc">Kuchli parol yaratish</div>
-      <div class="tc-count">Generator + Tekshiruv</div>
-    </div>
-    <div class="tool-card" onclick="goPage('hash')">
-      <div class="tc-icon">🧮</div>
-      <div class="tc-name">Hash</div>
-      <div class="tc-desc">Matnni hash kodga aylantirish</div>
-      <div class="tc-count">4 algoritm</div>
-    </div>
-    <div class="tool-card" onclick="goPage('stego')">
-      <div class="tc-icon">QR</div>
-      <div class="tc-name">QR Kod</div>
-      <div class="tc-desc">Matndan QR kod yaratish</div>
-      <div class="tc-count">5 rang</div>
-    </div>
+    <div class="tc" onclick="goPage('cipher')"><div class="tc-ic">🔐</div><div class="tc-name" data-t="cipher_title">Shifrlash</div><div class="tc-desc" data-t="cipher_desc">7 ta usul</div></div>
+    <div class="tc" onclick="goPage('password')"><div class="tc-ic">🔑</div><div class="tc-name" data-t="pw_title">Parol</div><div class="tc-desc" data-t="pw_desc">Generator + Tekshiruv</div></div>
+    <div class="tc" onclick="goPage('hash')"><div class="tc-ic">🧮</div><div class="tc-name" data-t="hash_title">Hash</div><div class="tc-desc" data-t="hash_desc">MD5, SHA-1/256/512</div></div>
+    <div class="tc" onclick="goPage('qr')"><div class="tc-ic">▦</div><div class="tc-name" data-t="qr_title">QR Kod</div><div class="tc-desc" data-t="qr_desc">Matndan QR yaratish</div></div>
+    <div class="tc" onclick="goPage('notes')"><div class="tc-ic">🔒</div><div class="tc-name" data-t="notes_title">Xavfsiz Eslatmalar</div><div class="tc-desc" data-t="notes_desc">AES-256 himoyalangan</div></div>
+    <div class="tc" onclick="goPage('history')"><div class="tc-ic">📋</div><div class="tc-name" data-t="hist_title">Tarix</div><div class="tc-desc" data-t="hist_desc">Barcha amallar</div></div>
   </div>
 </div>
 
 <!-- SHIFRLASH -->
 <div class="page" id="page-cipher">
-  <div class="pg-head">
-    <div class="pg-title">Shifrlash</div>
-    <div class="pg-sub">// 6 ta shifrlash usuli</div>
-  </div>
-
+  <div class="pg-title" data-t="cipher_title">Shifrlash</div>
+  <div class="pg-sub">// encrypt & decrypt</div>
   <div class="card">
-    <div class="card-top"><div class="card-label">Usul tanlang</div></div>
+    <div class="card-label" data-t="method">Usul</div>
     <div class="pills">
       <button class="pill active" onclick="setCM('gamma',this)">Gamma XOR</button>
+      <button class="pill" onclick="setCM('aes',this)">AES-256</button>
       <button class="pill" onclick="setCM('caesar',this)">Sezar</button>
       <button class="pill" onclick="setCM('vigenere',this)">Vigenere</button>
       <button class="pill" onclick="setCM('base64',this)">Base64</button>
-      <button class="pill" onclick="setCM('reverse',this)">Teskari</button>
+      <button class="pill" onclick="setCM('reverse',this)" data-t="reverse">Teskari</button>
       <button class="pill" onclick="setCM('binary',this)">Binar</button>
     </div>
-    <div id="blk-key">
-      <div class="field"><label>Kalit</label>
-        <input type="text" id="ci-key" placeholder="Kalit so'zini kiriting..." value="KALIT"/>
-      </div>
+    <div id="blk-key" class="field">
+      <label data-t="key">Kalit</label>
+      <input type="password" id="ci-key" placeholder="Kalit so'zini kiriting..."/>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;font-family:'JetBrains Mono',monospace;" id="ci-key-hint"></div>
     </div>
     <div id="blk-shift" style="display:none">
       <div class="slider-row">
         <label>Shift</label>
-        <input type="range" id="ci-shift" min="1" max="25" value="3" oninput="document.getElementById('shval').textContent=this.value"/>
-        <div class="sval" id="shval">3</div>
+        <input type="range" id="ci-shift" min="1" max="25" value="3" oninput="document.getElementById('shv').textContent=this.value"/>
+        <div class="sval" id="shv">3</div>
       </div>
     </div>
-    <div id="ci-desc-box" class="ci-desc">Gamma XOR: har bir belgi kalit belgisi bilan XOR qilinadi. Kalit qayta takrorlanadi. Natija HEX formatda chiqadi.</div>
+    <div class="info-box" id="ci-desc-box" style="margin-bottom:0;margin-top:0;"></div>
   </div>
-
   <div class="card">
-    <div class="card-top"><div class="card-label">Matn</div></div>
-    <div class="field"><textarea id="ci-in" placeholder="Bu yerga matn kiriting..."></textarea></div>
-    <div class="btn-row">
-      <button class="btn btn-blue" onclick="doCipher('enc')">Shifrlash</button>
-      <button class="btn btn-green" onclick="doCipher('dec')">Ochish</button>
+    <div class="card-label" data-t="text">Matn</div>
+    <div class="field"><textarea id="ci-in" placeholder="..."></textarea></div>
+    <div class="btn-row" style="margin-bottom:8px;">
+      <button class="btn btn-blue" onclick="doCipher('enc')" data-t="encrypt">Shifrlash</button>
+      <button class="btn btn-green" onclick="doCipher('dec')" data-t="decrypt">Ochish</button>
     </div>
-    <div class="err" id="ci-err">Matn kiriting!</div>
+    <div class="err" id="ci-err"></div>
     <div class="result-box" id="ci-res"></div>
-    <div class="result-actions" id="ci-acts" style="display:none">
-      <button class="btn-sm" onclick="cpEl('ci-res')">Nusxa olish</button>
-      <button class="btn-sm" onclick="swapCI()">Almashtirish</button>
+    <div class="result-actions" id="ci-acts" style="display:none;">
+      <button class="btn-sm" onclick="cpEl('ci-res')" data-t="copy">Nusxa</button>
+      <button class="btn-sm" onclick="swapCI()" data-t="swap">Almashtir</button>
     </div>
   </div>
 </div>
 
 <!-- PAROL -->
 <div class="page" id="page-password">
-  <div class="pg-head">
-    <div class="pg-title">Parol Generatori</div>
-    <div class="pg-sub">// kuchli parol yaratish va tekshirish</div>
-  </div>
+  <div class="pg-title" data-t="pw_title">Parol Generatori</div>
+  <div class="pg-sub">// password generator & checker</div>
   <div class="card">
-    <div class="card-top"><div class="card-label">Yangi parol</div></div>
+    <div class="card-label" data-t="generate">Yaratish</div>
     <div class="slider-row">
-      <label>Uzunlik</label>
-      <input type="range" id="pw-len" min="6" max="64" value="16" oninput="document.getElementById('pwlenv').textContent=this.value;genPW()"/>
-      <div class="sval" id="pwlenv">16</div>
+      <label data-t="length">Uzunlik</label>
+      <input type="range" id="pw-len" min="6" max="64" value="16" oninput="document.getElementById('pwlv').textContent=this.value;genPW()"/>
+      <div class="sval" id="pwlv">16</div>
     </div>
     <div class="check-grid">
-      <label class="chk"><input type="checkbox" id="pw-up" checked onchange="genPW()"> A-Z katta</label>
-      <label class="chk"><input type="checkbox" id="pw-lo" checked onchange="genPW()"> a-z kichik</label>
-      <label class="chk"><input type="checkbox" id="pw-nm" checked onchange="genPW()"> 0-9 raqam</label>
-      <label class="chk"><input type="checkbox" id="pw-sy" onchange="genPW()"> !@# belgi</label>
+      <label class="chk"><input type="checkbox" id="pw-up" checked onchange="genPW()"> <span data-t="uppercase">A-Z katta</span></label>
+      <label class="chk"><input type="checkbox" id="pw-lo" checked onchange="genPW()"> <span data-t="lowercase">a-z kichik</span></label>
+      <label class="chk"><input type="checkbox" id="pw-nm" checked onchange="genPW()"> <span>0-9</span></label>
+      <label class="chk"><input type="checkbox" id="pw-sy" onchange="genPW()"> <span data-t="symbols">!@# belgi</span></label>
     </div>
-    <div class="pw-display" id="pw-out" onclick="cpText(this.textContent)" title="Nusxa olish uchun bosing">...</div>
-    <button class="btn btn-blue" onclick="genPW()">Yangi parol yaratish</button>
-    <div class="result-actions" style="display:flex;margin-top:10px">
-      <button class="btn-sm" onclick="cpText(document.getElementById('pw-out').textContent)">Nusxa olish</button>
-    </div>
+    <div class="pw-display" id="pw-out" onclick="cpText(this.textContent)">...</div>
+    <button class="btn btn-blue" onclick="genPW()" data-t="new_pw">Yangi parol</button>
+    <div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('pw-out').textContent)" data-t="copy">Nusxa olish</button></div>
   </div>
   <div class="card">
-    <div class="card-top"><div class="card-label">Mustahkamlik tekshiruvi</div></div>
-    <div class="field"><label>Parolni kiriting</label>
-      <input type="text" id="pw-chk" placeholder="Parolni bu yerga yozing..." oninput="chkPW(this.value)"/>
+    <div class="card-label" data-t="check_strength">Mustahkamligi tekshiruvi</div>
+    <div class="field">
+      <label data-t="enter_pw">Parolni kiriting</label>
+      <input type="text" id="pw-chk" placeholder="..." oninput="chkPW(this.value)"/>
     </div>
-    <div class="strength-wrap">
-      <div class="strength-bar"><div class="strength-fill" id="str-f"></div></div>
-      <div class="strength-info">
-        <div class="strength-txt" id="str-t" style="color:var(--muted)">Parol kiriting...</div>
-        <div class="strength-pct" id="str-p"></div>
-      </div>
+    <div class="strength-bar"><div class="strength-fill" id="strf"></div></div>
+    <div class="str-row">
+      <div class="str-txt" id="strt" style="color:var(--muted)">...</div>
+      <div class="str-pct" id="strp"></div>
     </div>
-    <div class="tips-list" id="str-tips"></div>
+    <div class="str-tips" id="strtips"></div>
   </div>
 </div>
 
 <!-- HASH -->
 <div class="page" id="page-hash">
-  <div class="pg-head">
-    <div class="pg-title">Hash Generator</div>
-    <div class="pg-sub">// MD5 · SHA-1 · SHA-256 · SHA-512</div>
-  </div>
-  <div class="info-box"><b>Hash</b> — matnni qaytarib bo'lmaydigan kod sifatida ifodalaydi. Parollarni saqlash va fayl butunligini tekshirishda ishlatiladi.</div>
+  <div class="pg-title" data-t="hash_title">Hash Generator</div>
+  <div class="pg-sub">// MD5 · SHA-1 · SHA-256 · SHA-512</div>
+  <div class="info-box"><b>Hash</b> — <span data-t="hash_info">matnni qaytarib bo'lmaydigan kodga aylantirish. Parollarni saqlash va fayl butunligini tekshirishda ishlatiladi.</span></div>
   <div class="card">
-    <div class="card-top"><div class="card-label">Matn kiriting</div></div>
-    <div class="field"><textarea id="h-in" placeholder="Hash yaratish uchun matn kiriting..." oninput="genHash()"></textarea></div>
-    <button class="btn btn-purple" onclick="genHash()">Hash yaratish</button>
+    <div class="field"><textarea id="h-in" placeholder="..." oninput="genHash()"></textarea></div>
+    <button class="btn btn-purple" onclick="genHash()" data-t="generate_hash">Hash yaratish</button>
   </div>
-  <div class="hash-grid">
-    <div class="hash-item" id="hi-md5">
-      <div class="hash-top"><div class="hash-name">MD5</div><div class="hash-bits">128 bit</div></div>
-      <div class="hash-val" id="hv-md5">-</div>
-      <div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('hv-md5').textContent)">Nusxa</button></div>
-    </div>
-    <div class="hash-item" id="hi-sha1">
-      <div class="hash-top"><div class="hash-name">SHA-1</div><div class="hash-bits">160 bit</div></div>
-      <div class="hash-val" id="hv-sha1">-</div>
-      <div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('hv-sha1').textContent)">Nusxa</button></div>
-    </div>
-    <div class="hash-item" id="hi-sha256">
-      <div class="hash-top"><div class="hash-name">SHA-256</div><div class="hash-bits">256 bit</div></div>
-      <div class="hash-val" id="hv-sha256">-</div>
-      <div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('hv-sha256').textContent)">Nusxa</button></div>
-    </div>
-    <div class="hash-item" id="hi-sha512">
-      <div class="hash-top"><div class="hash-name">SHA-512</div><div class="hash-bits">512 bit</div></div>
-      <div class="hash-val" id="hv-sha512">-</div>
-      <div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('hv-sha512').textContent)">Nusxa</button></div>
-    </div>
-  </div>
+  <div class="hash-item" id="hi-md5"><div class="hash-top"><div class="hash-name">MD5</div><div class="hash-bits">128 bit</div></div><div class="hash-val" id="hv-md5">-</div><div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('hv-md5').textContent)" data-t="copy">Nusxa</button></div></div>
+  <div class="hash-item" id="hi-sha1"><div class="hash-top"><div class="hash-name">SHA-1</div><div class="hash-bits">160 bit</div></div><div class="hash-val" id="hv-sha1">-</div><div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('hv-sha1').textContent)" data-t="copy">Nusxa</button></div></div>
+  <div class="hash-item" id="hi-sha256"><div class="hash-top"><div class="hash-name">SHA-256</div><div class="hash-bits">256 bit</div></div><div class="hash-val" id="hv-sha256">-</div><div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('hv-sha256').textContent)" data-t="copy">Nusxa</button></div></div>
+  <div class="hash-item" id="hi-sha512"><div class="hash-top"><div class="hash-name">SHA-512</div><div class="hash-bits">512 bit</div></div><div class="hash-val" id="hv-sha512">-</div><div class="result-actions"><button class="btn-sm" onclick="cpText(document.getElementById('hv-sha512').textContent)" data-t="copy">Nusxa</button></div></div>
 </div>
 
-<!-- QR KOD -->
-<div class="page" id="page-stego">
-  <div class="pg-head">
-    <div class="pg-title">Steganografiya</div>
-    <div class="pg-sub">// rasmga yashirin matn yozish/o'qish</div>
-  </div>
-  <div class="info-box green"><b>LSB usuli</b> — har bir pikselning oxirgi bitiga matn bitlari yashiriladi. Rasm ko'zga bir xil ko'rinadi.</div>
-
-  <!-- YASHIRISH -->
+<!-- QR -->
+<div class="page" id="page-qr">
+  <div class="pg-title" data-t="qr_title">QR Kod</div>
+  <div class="pg-sub">// matndan QR kod yaratish</div>
   <div class="card">
-    <div class="card-top"><div class="card-label">Matn yashirish</div></div>
-
     <div class="field">
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;font-family:'JetBrains Mono',monospace;">1. Rasm tanlang</p>
-      <label for="hz-file" style="display:block;background:var(--accent);color:#000;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;padding:14px;border-radius:10px;text-align:center;cursor:pointer;margin-bottom:10px;">
-        Rasm tanlash
-      </label>
-      <input type="file" id="hz-file" accept="image/*" onchange="loadHideImg(event)" style="width:100%;margin-bottom:8px;"/>
-      <div id="hz-img-name" style="font-size:12px;color:var(--green);font-family:'JetBrains Mono',monospace;margin-bottom:8px;display:none;"></div>
-      <img id="hz-preview" class="stego-img-preview"/>
-    </div>
-
-    <div class="field">
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;font-family:'JetBrains Mono',monospace;">2. Yashiriladigan matn</p>
-      <textarea id="hz-msg" placeholder="Rasm ichiga yashiriladigan maxfiy matn..."></textarea>
-    </div>
-    <button class="btn btn-orange" onclick="stegoHide()" style="margin-bottom:8px">Rasmga yashirish</button>
-    <div class="err" id="hz-err">Rasm va matn kiriting!</div>
-    <canvas id="hz-canvas" class="stego-canvas-out"></canvas>
-    <div class="result-actions" id="hz-dl" style="display:none;margin-top:10px">
-      <button class="btn-sm" onclick="stegoDownload()">PNG yuklab olish</button>
-    </div>
-  </div>
-
-  <!-- O'QISH -->
-  <div class="card">
-    <div class="card-top"><div class="card-label">Matn o'qish</div></div>
-    <div class="field">
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;font-family:'JetBrains Mono',monospace;">Yashirin matni bor rasmni tanlang</p>
-      <label for="rd-file" style="display:block;background:var(--purple);color:#000;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;padding:14px;border-radius:10px;text-align:center;cursor:pointer;margin-bottom:10px;">
-        Rasm tanlash
-      </label>
-      <input type="file" id="rd-file" accept="image/*" onchange="stegoRead(event)" style="width:100%;margin-bottom:8px;"/>
-      <div id="rd-img-name" style="font-size:12px;color:var(--green);font-family:'JetBrains Mono',monospace;display:none;"></div>
-    </div>
-    <div class="result-box" id="rd-res" style="color:var(--accent);margin-top:10px"></div>
-  </div>
-</div>
-
-<!-- Bottom Nav -->
-<nav class="bottom-nav">
-  <button class="bnav active" onclick="goPage('home',this)">
-    <span class="bnav-icon">🏠</span><span>Bosh</span><div class="bnav-dot"></div>
-  </button>
-  <button class="bnav" onclick="goPage('cipher',this)">
-    <span class="bnav-icon">🔐</span><span>Shifr</span><div class="bnav-dot"></div>
-  </button>
-  <button class="bnav" onclick="goPage('password',this)">
-    <span class="bnav-icon">🔑</span><span>Parol</span><div class="bnav-dot"></div>
-  </button>
-  <button class="bnav" onclick="goPage('hash',this)">
-    <span class="bnav-icon">🧮</span><span>Hash</span><div class="bnav-dot"></div>
-  </button>
-  <button class="bnav" onclick="goPage('stego',this)">
-    <span class="bnav-icon">QR</span><span>QR Kod</span><div class="bnav-dot"></div>
-  </button>
-</nav>
-
-<div class="toast" id="toast"></div>
-<canvas id="tmp" style="display:none"></canvas>
-
-<script>
-// ===== NAV =====
-function goPage(id, btn) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.bnav').forEach(b=>b.classList.remove('active'));
-  document.getElementById('page-'+id).classList.add('active');
-  if(btn) btn.classList.add('active');
-  else {
-    const idx={home:0,cipher:1,password:2,hash:3,stego:4}[id];
-    document.querySelectorAll('.bnav')[idx].classList.add('active');
-  }
-}
-
-// ===== CIPHER =====
-let CM = 'gamma';
-const CDESC = {
-  gamma:'Gamma XOR: har bir belgi kalit belgisi bilan XOR qilinadi. Kalit qayta takrorlanadi. Natija HEX formatda.',
-  caesar:'Sezar: har bir harf N ta siljitiladi. 1-25 oralig\'ida siljish tanlang.',
-  vigenere:'Vigenere: Sezarning kuchliroq versiyasi. Kalit takrorlanib har bir harf siljitiladi.',
-  base64:'Base64: 64 ta belgi asosida kodlaydi. Kalit shart emas. Ko\'pincha ma\'lumot uzatishda ishlatiladi.',
-  reverse:'Teskari: matnni teskari tartibda yozadi. Ochish uchun ham xuddi shu amal.',
-  binary:'Binar: matnni ikkilik (0/1) sanoq sistemasida ifodalaydi.'
-};
-
-function setCM(m, btn) {
-  CM = m;
-  document.querySelectorAll('#page-cipher .pill').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('blk-key').style.display = ['gamma','vigenere'].includes(m)?'block':'none';
-  document.getElementById('blk-shift').style.display = m==='caesar'?'block':'none';
-  document.getElementById('ci-desc-box').textContent = CDESC[m];
-}
-
-function doCipher(mode) {
-  const txt = document.getElementById('ci-in').value;
-  const key = document.getElementById('ci-key').value;
-  const sh  = parseInt(document.getElementById('ci-shift').value);
-  const err = document.getElementById('ci-err');
-  err.classList.remove('show');
-  if(!txt.trim()){err.textContent='Matn kiriting!';err.classList.add('show');return;}
-  if(['gamma','vigenere'].includes(CM)&&!key){err.textContent='Kalit kiriting!';err.classList.add('show');return;}
-
-  let r='';
-  try {
-    if(CM==='gamma')    r = mode==='enc'?gEnc(txt,key):gDec(txt,key);
-    else if(CM==='caesar') r = mode==='enc'?cEnc(txt,sh):cEnc(txt,26-sh%26);
-    else if(CM==='vigenere') r = mode==='enc'?vEnc(txt,key):vDec(txt,key);
-    else if(CM==='base64') r = mode==='enc'?btoa(unescape(encodeURIComponent(txt))):decodeURIComponent(escape(atob(txt)));
-    else if(CM==='reverse') r = txt.split('').reverse().join('');
-    else if(CM==='binary') r = mode==='enc'
-      ? Array.from(txt).map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' ')
-      : txt.trim().split(/\s+/).map(b=>String.fromCharCode(parseInt(b,2))).join('');
-  } catch(e){err.textContent='Xato! Usul yoki kalit noto\'g\'ri.';err.classList.add('show');return;}
-
-  const res=document.getElementById('ci-res');
-  res.textContent=r; res.classList.add('show');
-  document.getElementById('ci-acts').style.display='flex';
-  toast(mode==='enc'?'Shifrlandi!':'Ochildi!');
-}
-
-function swapCI(){
-  const a=document.getElementById('ci-in'),b=document.getElementById('ci-res');
-  const t=a.value; a.value=b.textContent; b.textContent=t;
-}
-
-// Gamma
-function gEnc(t,k){const kb=Array.from(k).map(c=>c.charCodeAt(0));return Array.from(t).map((c,i)=>(c.charCodeAt(0)^kb[i%kb.length]).toString(16).padStart(2,'0')).join('');}
-function gDec(h,k){h=h.trim();if(!/^[0-9a-fA-F]+$/.test(h)||h.length%2!==0)throw 0;const kb=Array.from(k).map(c=>c.charCodeAt(0));let r='';for(let i=0;i<h.length;i+=2)r+=String.fromCharCode(parseInt(h.substr(i,2),16)^kb[(i/2)%kb.length]);return r;}
-// Caesar
-function cEnc(t,s){return t.split('').map(c=>{const cd=c.charCodeAt(0);if(cd>=65&&cd<=90)return String.fromCharCode(((cd-65+s)%26)+65);if(cd>=97&&cd<=122)return String.fromCharCode(((cd-97+s)%26)+97);return c;}).join('');}
-// Vigenere
-function vEnc(t,k){k=k.toUpperCase();let r='',j=0;for(let c of t){const cd=c.charCodeAt(0);if(cd>=65&&cd<=90){r+=String.fromCharCode(((cd-65+(k.charCodeAt(j%k.length)-65))%26)+65);j++;}else if(cd>=97&&cd<=122){r+=String.fromCharCode(((cd-97+(k.charCodeAt(j%k.length)-65))%26)+97);j++;}else r+=c;}return r;}
-function vDec(t,k){k=k.toUpperCase();let r='',j=0;for(let c of t){const cd=c.charCodeAt(0);if(cd>=65&&cd<=90){r+=String.fromCharCode(((cd-65-(k.charCodeAt(j%k.length)-65)+26)%26)+65);j++;}else if(cd>=97&&cd<=122){r+=String.fromCharCode(((cd-97-(k.charCodeAt(j%k.length)-65)+26)%26)+97);j++;}else r+=c;}return r;}
-
-// ===== PASSWORD =====
-function genPW(){
-  const len=parseInt(document.getElementById('pw-len').value);
-  let ch='';
-  if(document.getElementById('pw-up').checked) ch+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  if(document.getElementById('pw-lo').checked) ch+='abcdefghijklmnopqrstuvwxyz';
-  if(document.getElementById('pw-nm').checked) ch+='0123456789';
-  if(document.getElementById('pw-sy').checked) ch+='!@#$%^&*_+-=?';
-  if(!ch) ch='abcdefghijklmnopqrstuvwxyz';
-  const arr=new Uint8Array(len); crypto.getRandomValues(arr);
-  const pw=Array.from(arr).map(b=>ch[b%ch.length]).join('');
-  document.getElementById('pw-out').textContent=pw;
-  chkPW(pw);
-}
-
-function chkPW(pw){
-  if(!pw){document.getElementById('str-f').style.width='0';document.getElementById('str-t').textContent='Parol kiriting...';document.getElementById('str-t').style.color='var(--muted)';document.getElementById('str-p').textContent='';document.getElementById('str-tips').textContent='';return;}
-  let s=0;const tips=[];
-  if(pw.length>=8)s++;else tips.push('Kamida 8 ta belgi');
-  if(pw.length>=12)s++;else if(pw.length>=8)tips.push('12+ belgi yanada kuchli');
-  if(pw.length>=16)s++;
-  if(/[A-Z]/.test(pw))s++;else tips.push('Katta harf qoshish (A-Z)');
-  if(/[a-z]/.test(pw))s++;else tips.push('Kichik harf qoshish (a-z)');
-  if(/[0-9]/.test(pw))s++;else tips.push('Raqam qoshish (0-9)');
-  if(/[^A-Za-z0-9]/.test(pw))s+=2;else tips.push('Maxsus belgi qoshish (!@#)');
-  if(pw.length>=20)s++;
-  const pct=Math.min(100,Math.round((s/9)*100));
-  const f=document.getElementById('str-f'),t=document.getElementById('str-t'),p=document.getElementById('str-p');
-  f.style.width=pct+'%';p.textContent=pct+'%';
-  if(pct<30){f.style.background='var(--red)';t.style.color='var(--red)';t.textContent='Juda zaif';}
-  else if(pct<50){f.style.background='var(--orange)';t.style.color='var(--orange)';t.textContent='Zaif';}
-  else if(pct<70){f.style.background='var(--yellow)';t.style.color='var(--yellow)';t.textContent='Ortacha';}
-  else if(pct<85){f.style.background='var(--green)';t.style.color='var(--green)';t.textContent='Yaxshi';}
-  else{f.style.background='var(--accent)';t.style.color='var(--accent)';t.textContent='Juda kuchli!';}
-  document.getElementById('str-tips').textContent=tips.length?'Maslahat:\n- '+tips.join('\n- '):'Ajoyib parol!';
-}
-genPW();
-
-// ===== HASH =====
-async function genHash(){
-  const txt=document.getElementById('h-in').value;
-  if(!txt.trim()) return;
-  ['md5','sha1','sha256','sha512'].forEach(h=>document.getElementById('hi-'+h).classList.add('show'));
-  document.getElementById('hv-md5').textContent=md5(txt);
-  document.getElementById('hv-sha1').textContent=await shaHash('SHA-1',txt);
-  document.getElementById('hv-sha256').textContent=await shaHash('SHA-256',txt);
-  document.getElementById('hv-sha512').textContent=await shaHash('SHA-512',txt);
-}
-async function shaHash(a,t){const b=await crypto.subtle.digest(a,new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
-function md5(s){function sa(x,y){var l=(x&0xffff)+(y&0xffff),m=(x>>16)+(y>>16)+(l>>16);return(m<<16)|(l&0xffff);}function br(n,c){return(n<<c)|(n>>>(32-c));}function cm(q,a,b,x,s,t){return sa(br(sa(sa(a,q),sa(x,t)),s),b);}function ff(a,b,c,d,x,s,t){return cm((b&c)|((~b)&d),a,b,x,s,t);}function gg(a,b,c,d,x,s,t){return cm((b&d)|(c&(~d)),a,b,x,s,t);}function hh(a,b,c,d,x,s,t){return cm(b^c^d,a,b,x,s,t);}function ii(a,b,c,d,x,s,t){return cm(c^(b|(~d)),a,b,x,s,t);}function s2b(s){var b={};for(var i=0;i<s.length*8;i+=8)b[i>>5]|=(s.charCodeAt(i/8)&0xff)<<(i%32);return b;}function b2h(b){var h='0123456789abcdef',s='';for(var i=0;i<b.length*4;i++)s+=h.charAt((b[i>>2]>>((i%4)*8+4))&0xf)+h.charAt((b[i>>2]>>((i%4)*8))&0xf);return s;}function core(x,l){x[l>>5]|=0x80<<(l%32);x[(((l+64)>>>9)<<4)+14]=l;var a=1732584193,b=-271733879,c=-1732584194,d=271733878;for(var i=0;i<x.length;i+=16){var oa=a,ob=b,oc=c,od=d;a=ff(a,b,c,d,x[i],7,-680876936);d=ff(d,a,b,c,x[i+1],12,-389564586);c=ff(c,d,a,b,x[i+2],17,606105819);b=ff(b,c,d,a,x[i+3],22,-1044525330);a=ff(a,b,c,d,x[i+4],7,-176418897);d=ff(d,a,b,c,x[i+5],12,1200080426);c=ff(c,d,a,b,x[i+6],17,-1473231341);b=ff(b,c,d,a,x[i+7],22,-45705983);a=ff(a,b,c,d,x[i+8],7,1770035416);d=ff(d,a,b,c,x[i+9],12,-1958414417);c=ff(c,d,a,b,x[i+10],17,-42063);b=ff(b,c,d,a,x[i+11],22,-1990404162);a=ff(a,b,c,d,x[i+12],7,1804603682);d=ff(d,a,b,c,x[i+13],12,-40341101);c=ff(c,d,a,b,x[i+14],17,-1502002290);b=ff(b,c,d,a,x[i+15],22,1236535329);a=gg(a,b,c,d,x[i+1],5,-165796510);d=gg(d,a,b,c,x[i+6],9,-1069501632);c=gg(c,d,a,b,x[i+11],14,643717713);b=gg(b,c,d,a,x[i],20,-373897302);a=gg(a,b,c,d,x[i+5],5,-701558691);d=gg(d,a,b,c,x[i+10],9,38016083);c=gg(c,d,a,b,x[i+15],14,-660478335);b=gg(b,c,d,a,x[i+4],20,-405537848);a=gg(a,b,c,d,x[i+9],5,568446438);d=gg(d,a,b,c,x[i+14],9,-1019803690);c=gg(c,d,a,b,x[i+3],14,-187363961);b=gg(b,c,d,a,x[i+8],20,1163531501);a=gg(a,b,c,d,x[i+13],5,-1444681467);d=gg(d,a,b,c,x[i+2],9,-51403784);c=gg(c,d,a,b,x[i+7],14,1735328473);b=gg(b,c,d,a,x[i+12],20,-1926607734);a=hh(a,b,c,d,x[i+5],4,-378558);d=hh(d,a,b,c,x[i+8],11,-2022574463);c=hh(c,d,a,b,x[i+11],16,1839030562);b=hh(b,c,d,a,x[i+14],23,-35309556);a=hh(a,b,c,d,x[i+1],4,-1530992060);d=hh(d,a,b,c,x[i+4],11,1272893353);c=hh(c,d,a,b,x[i+7],16,-155497632);b=hh(b,c,d,a,x[i+10],23,-1094730640);a=hh(a,b,c,d,x[i+13],4,681279174);d=hh(d,a,b,c,x[i],11,-358537222);c=hh(c,d,a,b,x[i+3],16,-722521979);b=hh(b,c,d,a,x[i+6],23,76029189);a=hh(a,b,c,d,x[i+9],4,-640364487);d=hh(d,a,b,c,x[i+12],11,-421815835);c=hh(c,d,a,b,x[i+15],16,530742520);b=hh(b,c,d,a,x[i+2],23,-995338651);a=ii(a,b,c,d,x[i],6,-198630844);d=ii(d,a,b,c,x[i+7],10,1126891415);c=ii(c,d,a,b,x[i+14],15,-1416354905);b=ii(b,c,d,a,x[i+5],21,-57434055);a=ii(a,b,c,d,x[i+12],6,1700485571);d=ii(d,a,b,c,x[i+3],10,-1894986606);c=ii(c,d,a,b,x[i+10],15,-1051523);b=ii(b,c,d,a,x[i+1],21,-2054922799);a=ii(a,b,c,d,x[i+8],6,1873313359);d=ii(d,a,b,c,x[i+15],10,-30611744);c=ii(c,d,a,b,x[i+6],15,-1560198380);b=ii(b,c,d,a,x[i+13],21,1309151649);a=ii(a,b,c,d,x[i+4],6,-145523070);d=ii(d,a,b,c,x[i+11],10,-1120210379);c=ii(c,d,a,b,x[i+2],15,718787259);b=ii(b,c,d,a,x[i+9],21,-343485551);a=sa(a,oa);b=sa(b,ob);c=sa(c,oc);d=sa(d,od);}return[a,b,c,d];}return b2h(core(s2b(s),s.length*8));}
-
-// ===== STEGO =====
-let hideImgSrc = null;
-
-function loadHideImg(e) {
-  const file = e.target.files[0];
-  if(!file) return;
-  const nameEl = document.getElementById("hz-img-name");
-  if(nameEl){nameEl.textContent="Yuklandi: "+file.name;nameEl.style.display="block";}
-  const reader = new FileReader();
-  reader.onload = ev => {
-    hideImgSrc = ev.target.result;
-    const prev = document.getElementById("hz-preview");
-    prev.src = hideImgSrc;
-    prev.classList.add("show");
-    toast("Rasm yuklandi!");
-  };
-  reader.readAsDataURL(file);
-}
-function loadHideImg_OLD(e) {
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    hideImgSrc = ev.target.result;
-    const prev = document.getElementById('hz-preview');
-    prev.src = hideImgSrc;
-    prev.classList.add('show');
-    document.getElementById('hz-zone').classList.add('has-img');
-    toast('Rasm yuklandi!');
-  };
-  reader.readAsDataURL(file);
-}
-
-function stegoHide() {
-  const err = document.getElementById('hz-err');
-  err.classList.remove('show');
-  if(!hideImgSrc) { err.textContent='Avval rasm tanlang!'; err.classList.add('show'); return; }
-  const msg = document.getElementById('hz-msg').value;
-  if(!msg.trim()) { err.textContent='Yashiriladigan matn kiriting!'; err.classList.add('show'); return; }
-
-  const img = new Image();
-  img.onload = () => {
-    const canvas = document.getElementById('hz-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = img.width;
-    canvas.height = img.height;
-    ctx.drawImage(img, 0, 0);
-
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const pixels = imgData.data;
-
-    // Encode message length + message in binary
-    const msgBytes = Array.from(msg + '\u0000').map(c => c.charCodeAt(0));
-    const msgBin = msgBytes.map(b => b.toString(2).padStart(8,'0')).join('');
-
-    if(msgBin.length > pixels.length * 0.25) {
-      err.textContent = 'Matn juda uzun! Kichikroq yozing.';
-      err.classList.add('show');
-      return;
-    }
-
-    for(let i = 0; i < msgBin.length; i++) {
-      // Use only R channel (index 0,4,8...) to avoid alpha issues
-      const pixIdx = i * 4;
-      if(pixIdx < pixels.length) {
-        pixels[pixIdx] = (pixels[pixIdx] & 0xFE) | parseInt(msgBin[i]);
-      }
-    }
-
-    ctx.putImageData(imgData, 0, 0);
-    canvas.classList.add('show');
-    document.getElementById('hz-dl').style.display = 'flex';
-    toast('Matn rasmga yashirildi!');
-  };
-  img.onerror = () => {
-    err.textContent = 'Rasm yuklanmadi. Qaytadan urinib ko\'ring.';
-    err.classList.add('show');
-  };
-  img.src = hideImgSrc;
-}
-
-function stegoDownload() {
-  const canvas = document.getElementById('hz-canvas');
-  const a = document.createElement('a');
-  a.download = 'securekit_hidden.png';
-  a.href = canvas.toDataURL('image/png');
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  toast('Rasm yuklanmoqda...');
-}
-
-function stegoRead(e) {
-  const nameEl2 = document.getElementById("rd-img-name");
-  if(e.target.files[0] && nameEl2){nameEl2.textContent="Yuklandi: "+e.target.files[0].name;nameEl2.style.display="block";}
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.getElementById('tmp');
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-
-      const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
-      let bits = '';
-      let result = '';
-      let found = false;
-
-      for(let i = 0; i < pixels.length; i += 4) {
-        bits += (pixels[i] & 1).toString();
-        if(bits.length === 8) {
-          const code = parseInt(bits, 2);
-          if(code === 0) { found = true; break; }
-          result += String.fromCharCode(code);
-          bits = '';
-          if(result.length > 10000) break;
-        }
-      }
-
-      const res = document.getElementById('rd-res');
-      if(found && result.trim()) {
-        res.textContent = result;
-        res.classList.add('show');
-        document.getElementById('rd-zone').classList.add('has-img');
-        toast('Yashirin matn topildi!');
-      } else {
-        res.textContent = 'Bu rasmda yashirin matn topilmadi.';
-        res.classList.add('show');
-      }
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-
-// ===== QR KOD =====
-let qrFg = '#000000';
-let qrBg = '#ffffff';
-
-function setQRColor(fg, bg, btn) {
-  qrFg = fg; qrBg = bg;
-  document.querySelectorAll('#page-stego .pill').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-function genQR() {
-  const text = document.getElementById('qr-input').value.trim();
-  if(!text) { toast('Matn kiriting!'); return; }
-  const size = parseInt(document.getElementById('qr-size').value);
-  
-  // QR code generation using pure JS (simple implementation)
-  const canvas = document.getElementById('qr-canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  
-  // Use QR server API via image
-  const img = new Image();
-  const url = 'https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+'&data='+encodeURIComponent(text)+'&color='+qrFg.replace('#','')+'&bgcolor='+qrBg.replace('#','')+'&format=png&margin=10';
-  
-  img.crossOrigin = 'anonymous';
-  img.onload = () => {
-    ctx.fillStyle = qrBg;
-    ctx.fillRect(0,0,size,size);
-    ctx.drawImage(img, 0, 0, size, size);
-    document.getElementById('qr-card').style.display = 'block';
-    toast('QR kod yaratildi!');
-  };
-  img.onerror = () => {
-    // Fallback: draw simple QR-like pattern manually
-    drawSimpleQR(ctx, text, size, qrFg, qrBg);
-    document.getElementById('qr-card').style.display = 'block';
-    toast('QR kod yaratildi!');
-  };
-  img.src = url;
-}
-
-function drawSimpleQR(ctx, text, size, fg, bg) {
-  // Simple visual QR placeholder when no internet
-  ctx.fillStyle = bg;
-  ctx.fillRect(0,0,size,size);
-  const cells = 21;
-  const cell = Math.floor(size / cells);
-  const pad = Math.floor((size - cells*cell)/2);
-  
-  // Generate pseudo-random pattern from text
-  let hash = 0;
-  for(let i=0;i<text.length;i++) hash = ((hash<<5)-hash)+text.charCodeAt(i);
-  
-  const mat = [];
-  for(let r=0;r<cells;r++){mat[r]=[];for(let c=0;c<cells;c++)mat[r][c]=false;}
-  
-  // Corner squares
-  function sq(r,c,s){for(let i=r;i<r+s;i++)for(let j=c;j<c+s;j++)mat[i][j]=true;for(let i=r+1;i<r+s-1;i++)for(let j=c+1;j<c+s-1;j++)mat[i][j]=false;for(let i=r+2;i<r+s-2;i++)for(let j=c+2;j<c+s-2;j++)mat[i][j]=true;}
-  sq(0,0,7);sq(0,cells-7,7);sq(cells-7,0,7);
-  
-  // Data modules
-  for(let r=0;r<cells;r++)for(let c=0;c<cells;c++){
-    if(r<8&&(c<8||c>=cells-8))continue;
-    if(r>=cells-8&&c<8)continue;
-    const bit=((hash^(r*cells+c)*2654435761)>>>0)%2===0;
-    if(bit)mat[r][c]=true;
-  }
-  
-  ctx.fillStyle = fg;
-  for(let r=0;r<cells;r++)for(let c=0;c<cells;c++){
-    if(mat[r][c]){ctx.fillRect(pad+c*cell,pad+r*cell,cell,cell);}
-  }
-}
-
-function qrDownload() {
-  const canvas = document.getElementById('qr-canvas');
-  const a = document.createElement('a');
-  a.download = 'qr-kod.png';
-  a.href = canvas.toDataURL('image/png');
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  toast('QR kod yuklanmoqda...');
-}
-
-// ===== UTILS =====
-function cpEl(id){ cpText(document.getElementById(id).textContent); }
-function cpText(t){
-  if(!t||t==='-') return;
-  navigator.clipboard.writeText(t).catch(()=>{
-    const el=document.createElement('textarea');el.value=t;
-    document.body.appendChild(el);el.select();
-    document.execCommand('copy');document.body.removeChild(el);
-  });
-  toast('Nusxa olindi!');
-}
-function toast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
-}
-</script>
-</body>
-</html><!-- QR KOD -->
-<div class="page" id="page-stego">
-  <div class="pg-head">
-    <div class="pg-title">QR Kod</div>
-    <div class="pg-sub">// matndan QR kod yaratish</div>
-  </div>
-  <div class="info-box green"><b>QR kod</b> — matn, link yoki shifrlangan kodni QR kodga aylantirish. Telefon kamerasi bilan o'qish mumkin.</div>
-
-  <div class="card">
-    <div class="card-top"><div class="card-label">Matn kiriting</div></div>
-    <div class="field">
-      <textarea id="qr-input" placeholder="QR kodga aylantirilishi uchun matn yoki link kiriting..." style="min-height:120px"></textarea>
+      <label data-t="text">Matn yoki link</label>
+      <textarea id="qr-in" placeholder="..." style="min-height:100px"></textarea>
     </div>
     <div class="field">
-      <label>Rang</label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="pill active" onclick="setQRColor('#000000','#ffffff',this)">Qora</button>
-        <button class="pill" onclick="setQRColor('#1a73e8','#ffffff',this)">Ko'k</button>
-        <button class="pill" onclick="setQRColor('#1e8e3e','#ffffff',this)">Yashil</button>
-        <button class="pill" onclick="setQRColor('#c62828','#ffffff',this)">Qizil</button>
-        <button class="pill" onclick="setQRColor('#ffffff','#1a1a2e',this)">Oq/Qora</button>
+      <label data-t="color">Rang</label>
+      <div class="pills">
+        <button class="pill active" onclick="setQRC('#000','#fff',this)" data-t="black">Qora</button>
+        <button class="pill" onclick="setQRC('#1a73e8','#fff',this)" data-t="blue">Ko'k</button>
+        <button class="pill" onclick="setQRC('#1e8e3e','#fff',this)" data-t="green">Yashil</button>
+        <button class="pill" onclick="setQRC('#c62828','#fff',this)" data-t="red">Qizil</button>
+        <button class="pill" onclick="setQRC('#7b1fa2','#fff',this)">Binafsha</button>
+        <button class="pill" onclick="setQRC('#fff','#000',this)" data-t="white">Oq</button>
       </div>
     </div>
     <div class="slider-row">
-      <label>O'lcham</label>
-      <input type="range" id="qr-size" min="150" max="350" value="220" oninput="document.getElementById('qrsv').textContent=this.value+'px'"/>
-      <div class="sval" id="qrsv" style="font-size:13px;width:44px;">220px</div>
+      <label data-t="size">O'lcham</label>
+      <input type="range" id="qr-size" min="150" max="350" value="220" oninput="document.getElementById('qrsv').textContent=this.value"/>
+      <div class="sval" id="qrsv">220</div>
     </div>
-    <button class="btn btn-green" onclick="genQR()">QR Kod yaratish</button>
+    <button class="btn btn-green" onclick="genQR()" data-t="generate_qr">QR yaratish</button>
+  </div>
+  <div class="card" id="qr-card" style="display:none">
+    <div class="qr-wrap"><canvas id="qr-canvas" style="border-radius:10px;max-width:100%;"></canvas></div>
+    <div class="result-actions" style="justify-content:center;margin-top:10px;">
+      <button class="btn-sm" onclick="qrDownload()" data-t="download">Yuklab olish</button>
+    </div>
+  </div>
+</div>
+
+<!-- XAVFSIZ ESLATMALAR -->
+<div class="page" id="page-notes">
+  <div class="pg-title" data-t="notes_title">Xavfsiz Eslatmalar</div>
+  <div class="pg-sub">// AES-256 himoyalangan</div>
+  <div class="info-box green"><b>AES-256</b> — <span data-t="notes_info">eslatmalar shifrlangan holda saqlanadi. Kalit unutilsa, ochib bo'lmaydi!</span></div>
+
+  <div class="card">
+    <div class="card-label" data-t="add_note">Yangi eslatma</div>
+    <div class="field">
+      <label data-t="title">Sarlavha</label>
+      <input type="text" id="note-title" placeholder="..."/>
+    </div>
+    <div class="field">
+      <label data-t="content">Mazmun</label>
+      <textarea id="note-content" placeholder="..." style="min-height:100px"></textarea>
+    </div>
+    <div class="field">
+      <label data-t="key">Shifrlash kaliti</label>
+      <input type="password" id="note-key" placeholder="Maxfiy kalit (yodlab oling!)"/>
+    </div>
+    <button class="btn btn-orange" onclick="saveNote()" data-t="save_note">Saqlash</button>
+    <div class="err" id="note-err"></div>
   </div>
 
-  <div class="card" id="qr-card" style="display:none">
-    <div class="card-top"><div class="card-label">Natija</div></div>
-    <div style="text-align:center;padding:8px 0;">
-      <canvas id="qr-canvas" style="border-radius:10px;max-width:100%;"></canvas>
+  <div class="card">
+    <div class="card-label" data-t="my_notes">Eslatmalarim</div>
+    <div id="notes-list"></div>
+  </div>
+</div>
+
+<!-- TARIX -->
+<div class="page" id="page-history">
+  <div class="pg-title" data-t="hist_title">Tarix</div>
+  <div class="pg-sub">// barcha amallar</div>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+    <button class="btn-sm" onclick="clearHistory()" style="color:var(--red);border-color:var(--red);" data-t="clear_hist">Tozalash</button>
+  </div>
+  <div id="hist-list"></div>
+</div>
+
+<!-- SOZLAMALAR -->
+<div class="page" id="page-settings">
+  <div class="pg-title" data-t="settings">Sozlamalar</div>
+  <div class="pg-sub">// settings</div>
+
+  <div class="card">
+    <div class="card-label" data-t="language">Til</div>
+    <div class="lang-grid">
+      <button class="lang-btn active" onclick="setLang('uz',this)">🇺🇿 O'zbek</button>
+      <button class="lang-btn" onclick="setLang('ru',this)">🇷🇺 Русский</button>
+      <button class="lang-btn" onclick="setLang('en',this)">🇬🇧 English</button>
     </div>
-    <div class="result-actions" style="justify-content:center;margin-top:12px;">
-      <button class="btn-sm" onclick="qrDownload()">Yuklab olish</button>
+  </div>
+
+  <div class="card">
+    <div class="card-label" data-t="theme">Rang / Mavzu</div>
+    <div class="theme-grid">
+      <div class="theme-btn active" onclick="setTheme('',this)">
+        <div class="theme-dot-row"><div class="td" style="background:#58a6ff"></div><div class="td" style="background:#3fb950"></div><div class="td" style="background:#07090f"></div></div>
+        <span data-t="dark">Qorong'i</span>
+      </div>
+      <div class="theme-btn" onclick="setTheme('theme-blue',this)">
+        <div class="theme-dot-row"><div class="td" style="background:#64ffda"></div><div class="td" style="background:#ccd6f6"></div><div class="td" style="background:#020c1b"></div></div>
+        <span data-t="blue">Ko'k</span>
+      </div>
+      <div class="theme-btn" onclick="setTheme('theme-purple',this)">
+        <div class="theme-dot-row"><div class="td" style="background:#c084fc"></div><div class="td" style="background:#e879f9"></div><div class="td" style="background:#0d0014"></div></div>
+        <span data-t="purple">Binafsha</span>
+      </div>
+      <div class="theme-btn" onclick="setTheme('theme-green',this)">
+        <div class="theme-dot-row"><div class="td" style="background:#4ade80"></div><div class="td" style="background:#86efac"></div><div class="td" style="background:#020f06"></div></div>
+        <span data-t="green">Yashil</span>
+      </div>
+      <div class="theme-btn" onclick="setTheme('theme-light',this)">
+        <div class="theme-dot-row"><div class="td" style="background:#3b82f6"></div><div class="td" style="background:#22c55e"></div><div class="td" style="background:#f8fafc"></div></div>
+        <span data-t="light">Kunduzgi</span>
+      </div>
+      <div class="theme-btn" onclick="setTheme('theme-red',this)">
+        <div class="theme-dot-row"><div class="td" style="background:#ff6b6b"></div><div class="td" style="background:#4ade80"></div><div class="td" style="background:#0f0000"></div></div>
+        <span data-t="red">Qizil</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">SecureKit Pro</div>
+    <div style="font-size:12px;color:var(--muted);line-height:1.8;font-family:'JetBrains Mono',monospace;">
+      Version: 3.0.0<br>
+      AES-256 · SHA-256 · MD5<br>
+      QR Generator · Safe Notes
     </div>
   </div>
 </div>
 
 <!-- Bottom Nav -->
-<nav class="bottom-nav">
-  <button class="bnav active" onclick="goPage('home',this)">
-    <span class="bnav-icon">🏠</span><span>Bosh</span><div class="bnav-dot"></div>
-  </button>
-  <button class="bnav" onclick="goPage('cipher',this)">
-    <span class="bnav-icon">🔐</span><span>Shifr</span><div class="bnav-dot"></div>
-  </button>
-  <button class="bnav" onclick="goPage('password',this)">
-    <span class="bnav-icon">🔑</span><span>Parol</span><div class="bnav-dot"></div>
-  </button>
-  <button class="bnav" onclick="goPage('hash',this)">
-    <span class="bnav-icon">🧮</span><span>Hash</span><div class="bnav-dot"></div>
-  </button>
-  <button class="bnav" onclick="goPage('stego',this)">
-    <span class="bnav-icon">QR</span><span>QR Kod</span><div class="bnav-dot"></div>
-  </button>
+<nav class="bnav-bar">
+  <button class="bnav active" onclick="goPage('home',this)"><span class="bnav-ic">🏠</span><span data-t="home">Bosh</span></button>
+  <button class="bnav" onclick="goPage('cipher',this)"><span class="bnav-ic">🔐</span><span data-t="cipher_short">Shifr</span></button>
+  <button class="bnav" onclick="goPage('password',this)"><span class="bnav-ic">🔑</span><span data-t="pw_short">Parol</span></button>
+  <button class="bnav" onclick="goPage('hash',this)"><span class="bnav-ic">🧮</span><span>Hash</span></button>
+  <button class="bnav" onclick="goPage('qr',this)"><span class="bnav-ic">▦</span><span>QR</span></button>
+  <button class="bnav" onclick="goPage('notes',this)"><span class="bnav-ic">🔒</span><span data-t="notes_short">Eslatma</span></button>
+  <button class="bnav" onclick="goPage('history',this)"><span class="bnav-ic">📋</span><span data-t="hist_short">Tarix</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
-<canvas id="tmp" style="display:none"></canvas>
 
 <script>
-// ===== NAV =====
+// ============================================================
+// TRANSLATIONS
+// ============================================================
+const LANGS = {
+  uz: {
+    cipher_title:'Shifrlash', cipher_desc:'7 ta usul', cipher_short:'Shifr',
+    pw_title:'Parol Generatori', pw_desc:'Generator + Tekshiruv', pw_short:'Parol',
+    hash_title:'Hash Generator', hash_desc:'MD5, SHA-1/256/512',
+    qr_title:'QR Kod', qr_desc:'Matndan QR yaratish',
+    notes_title:'Xavfsiz Eslatmalar', notes_desc:'AES-256 himoyalangan', notes_short:'Eslatma',
+    hist_title:'Tarix', hist_desc:'Barcha amallar', hist_short:'Tarix',
+    home:'Bosh', settings:'Sozlamalar', language:'Til', theme:'Rang/Mavzu',
+    method:'Usul', key:'Kalit', text:'Matn', encrypt:'Shifrlash', decrypt:'Ochish',
+    copy:'Nusxa', swap:'Almashtir', generate:'Yaratish', length:'Uzunlik',
+    uppercase:'A-Z katta', lowercase:'a-z kichik', symbols:'!@# belgi',
+    new_pw:'Yangi parol', check_strength:'Mustahkamligi tekshiruvi',
+    enter_pw:'Parolni kiriting', generate_hash:'Hash yaratish',
+    hash_info:'matnni qaytarib bo\'lmaydigan kodga aylantirish.',
+    color:'Rang', size:'O\'lcham', generate_qr:'QR yaratish', download:'Yuklab olish',
+    add_note:'Yangi eslatma', title:'Sarlavha', content:'Mazmun',
+    save_note:'Saqlash', my_notes:'Eslatmalarim',
+    notes_info:'eslatmalar shifrlangan holda saqlanadi. Kalit unutilsa ochib bo\'lmaydi!',
+    clear_hist:'Tozalash', reverse:'Teskari', black:'Qora', blue:'Ko\'k',
+    green:'Yashil', red:'Qizil', white:'Oq', dark:'Qorong\'i', purple:'Binafsha',
+    light:'Kunduzgi', subtitle:'// kiberxavfsizlik vositalari',
+    weak:'Juda zaif', fair:'Zaif', medium:'O\'rtacha', good:'Yaxshi', strong:'Juda kuchli!',
+    locked:'Shifrlangan', open_note:'Ochish', delete_note:'O\'chirish',
+    enter_key_to_open:'Ochish uchun kalit kiriting:', confirm_delete:'O\'chirishni tasdiqlaysizmi?',
+    hist_empty:'Hali hech narsa amalga oshirilmadi', note_empty:'Eslatmalar yo\'q',
+    note_saved:'Eslatma saqlandi!', note_deleted:'O\'chirildi', copied:'Nusxa olindi!',
+    encrypted:'Shifrlandi!', decrypted:'Ochildi!', qr_created:'QR kod yaratildi!',
+    fill_all:'Barcha maydonlarni to\'ldiring!', wrong_key:'Kalit noto\'g\'ri!',
+    no_text:'Matn kiriting!', no_key:'Kalit kiriting!'
+  },
+  ru: {
+    cipher_title:'Шифрование', cipher_desc:'7 методов', cipher_short:'Шифр',
+    pw_title:'Генератор паролей', pw_desc:'Генератор + Проверка', pw_short:'Пароль',
+    hash_title:'Генератор Hash', hash_desc:'MD5, SHA-1/256/512',
+    qr_title:'QR Код', qr_desc:'Создание QR из текста',
+    notes_title:'Защищённые Заметки', notes_desc:'Защита AES-256', notes_short:'Заметки',
+    hist_title:'История', hist_desc:'Все операции', hist_short:'История',
+    home:'Главная', settings:'Настройки', language:'Язык', theme:'Тема',
+    method:'Метод', key:'Ключ', text:'Текст', encrypt:'Зашифровать', decrypt:'Расшифровать',
+    copy:'Копировать', swap:'Поменять', generate:'Создать', length:'Длина',
+    uppercase:'A-Z заглавные', lowercase:'a-z строчные', symbols:'!@# символы',
+    new_pw:'Новый пароль', check_strength:'Проверка надёжности',
+    enter_pw:'Введите пароль', generate_hash:'Создать Hash',
+    hash_info:'преобразует текст в необратимый код.',
+    color:'Цвет', size:'Размер', generate_qr:'Создать QR', download:'Скачать',
+    add_note:'Новая заметка', title:'Заголовок', content:'Содержание',
+    save_note:'Сохранить', my_notes:'Мои заметки',
+    notes_info:'заметки хранятся в зашифрованном виде. Если забудете ключ — не откроется!',
+    clear_hist:'Очистить', reverse:'Обратный', black:'Чёрный', blue:'Синий',
+    green:'Зелёный', red:'Красный', white:'Белый', dark:'Тёмная', purple:'Фиолетовый',
+    light:'Светлая', subtitle:'// инструменты кибербезопасности',
+    weak:'Очень слабый', fair:'Слабый', medium:'Средний', good:'Хороший', strong:'Очень сильный!',
+    locked:'Зашифровано', open_note:'Открыть', delete_note:'Удалить',
+    enter_key_to_open:'Введите ключ для открытия:', confirm_delete:'Удалить заметку?',
+    hist_empty:'История пуста', note_empty:'Заметок нет',
+    note_saved:'Заметка сохранена!', note_deleted:'Удалено', copied:'Скопировано!',
+    encrypted:'Зашифровано!', decrypted:'Расшифровано!', qr_created:'QR создан!',
+    fill_all:'Заполните все поля!', wrong_key:'Неверный ключ!',
+    no_text:'Введите текст!', no_key:'Введите ключ!'
+  },
+  en: {
+    cipher_title:'Encryption', cipher_desc:'7 methods', cipher_short:'Cipher',
+    pw_title:'Password Generator', pw_desc:'Generator + Checker', pw_short:'Password',
+    hash_title:'Hash Generator', hash_desc:'MD5, SHA-1/256/512',
+    qr_title:'QR Code', qr_desc:'Generate QR from text',
+    notes_title:'Safe Notes', notes_desc:'AES-256 protected', notes_short:'Notes',
+    hist_title:'History', hist_desc:'All operations', hist_short:'History',
+    home:'Home', settings:'Settings', language:'Language', theme:'Theme',
+    method:'Method', key:'Key', text:'Text', encrypt:'Encrypt', decrypt:'Decrypt',
+    copy:'Copy', swap:'Swap', generate:'Generate', length:'Length',
+    uppercase:'A-Z uppercase', lowercase:'a-z lowercase', symbols:'!@# symbols',
+    new_pw:'New password', check_strength:'Strength checker',
+    enter_pw:'Enter password', generate_hash:'Generate Hash',
+    hash_info:'converts text into an irreversible code.',
+    color:'Color', size:'Size', generate_qr:'Generate QR', download:'Download',
+    add_note:'New Note', title:'Title', content:'Content',
+    save_note:'Save', my_notes:'My Notes',
+    notes_info:'notes are stored encrypted. If you forget the key, it cannot be opened!',
+    clear_hist:'Clear', reverse:'Reverse', black:'Black', blue:'Blue',
+    green:'Green', red:'Red', white:'White', dark:'Dark', purple:'Purple',
+    light:'Light', subtitle:'// cybersecurity toolkit',
+    weak:'Very weak', fair:'Weak', medium:'Medium', good:'Good', strong:'Very strong!',
+    locked:'Encrypted', open_note:'Open', delete_note:'Delete',
+    enter_key_to_open:'Enter key to open:', confirm_delete:'Delete this note?',
+    hist_empty:'No history yet', note_empty:'No notes yet',
+    note_saved:'Note saved!', note_deleted:'Deleted', copied:'Copied!',
+    encrypted:'Encrypted!', decrypted:'Decrypted!', qr_created:'QR code created!',
+    fill_all:'Fill in all fields!', wrong_key:'Wrong key!',
+    no_text:'Enter text!', no_key:'Enter key!'
+  }
+};
+
+let lang = localStorage.getItem('sk_lang') || 'uz';
+let T = LANGS[lang];
+
+function setLang(l, btn) {
+  lang = l; T = LANGS[l];
+  localStorage.setItem('sk_lang', l);
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  applyLang();
+  toast(T.settings);
+}
+
+function applyLang() {
+  T = LANGS[lang];
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if(T[key]) el.textContent = T[key];
+  });
+  const sub = document.getElementById('t-subtitle');
+  if(sub) sub.textContent = T.subtitle;
+  // update cipher desc
+  updateCipherDesc();
+  // update strength label
+  const strt = document.getElementById('strt');
+  if(strt && strt.textContent === '...') strt.textContent = T.enter_pw || '...';
+  // update history
+  renderHistory();
+  renderNotes();
+}
+
+// ============================================================
+// NAV
+// ============================================================
 function goPage(id, btn) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.bnav').forEach(b=>b.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   if(btn) btn.classList.add('active');
-  else {
-    const idx={home:0,cipher:1,password:2,hash:3,stego:4}[id];
-    document.querySelectorAll('.bnav')[idx].classList.add('active');
-  }
+  if(id==='history') renderHistory();
+  if(id==='notes') renderNotes();
 }
 
-// ===== CIPHER =====
+// ============================================================
+// THEME
+// ============================================================
+function setTheme(cls, btn) {
+  document.body.className = cls;
+  localStorage.setItem('sk_theme', cls);
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+// ============================================================
+// CIPHER
+// ============================================================
 let CM = 'gamma';
 const CDESC = {
-  gamma:'Gamma XOR: har bir belgi kalit belgisi bilan XOR qilinadi. Kalit qayta takrorlanadi. Natija HEX formatda.',
-  caesar:'Sezar: har bir harf N ta siljitiladi. 1-25 oralig\'ida siljish tanlang.',
-  vigenere:'Vigenere: Sezarning kuchliroq versiyasi. Kalit takrorlanib har bir harf siljitiladi.',
-  base64:'Base64: 64 ta belgi asosida kodlaydi. Kalit shart emas. Ko\'pincha ma\'lumot uzatishda ishlatiladi.',
-  reverse:'Teskari: matnni teskari tartibda yozadi. Ochish uchun ham xuddi shu amal.',
-  binary:'Binar: matnni ikkilik (0/1) sanoq sistemasida ifodalaydi.'
+  gamma: { uz:'Gamma XOR: har bir belgi kalit belgisi bilan XOR qilinadi. Natija HEX formatda.', ru:'Gamma XOR: каждый символ XOR-ится с символом ключа. Результат в HEX.', en:'Gamma XOR: each char is XORed with key char. Output in HEX format.' },
+  aes:   { uz:'AES-256: eng kuchli simmetrik shifrlash. Kalit 8+ belgi bo\'lsin. Natija Base64 formatda.', ru:'AES-256: самое мощное симметричное шифрование. Ключ 8+ символов.', en:'AES-256: strongest symmetric encryption. Key must be 8+ characters.' },
+  caesar:{ uz:'Sezar: har bir harf N ta siljitiladi. Tarixiy shifrlash usuli.', ru:'Цезарь: каждая буква сдвигается на N позиций.', en:'Caesar: each letter is shifted by N positions.' },
+  vigenere:{ uz:'Vigenere: Sezarning kuchliroq versiyasi. Kalit takrorlanib har bir harf siljitiladi.', ru:'Виженер: улучшенный Цезарь. Ключ повторяется для каждой буквы.', en:'Vigenere: improved Caesar. Key repeats for each letter.' },
+  base64:{ uz:'Base64: 64 ta belgi asosida kodlaydi. Kalit shart emas.', ru:'Base64: кодирует в 64 символа. Ключ не нужен.', en:'Base64: encodes using 64 characters. No key needed.' },
+  reverse:{ uz:'Teskari: matnni teskari tartibda yozadi.', ru:'Обратный: текст в обратном порядке.', en:'Reverse: writes text in reverse order.' },
+  binary:{ uz:'Binar: matnni ikkilik (0/1) sistemasida ifodalaydi.', ru:'Бинарный: текст в двоичной системе (0/1).', en:'Binary: text in binary (0/1) format.' }
 };
+
+function updateCipherDesc() {
+  const box = document.getElementById('ci-desc-box');
+  if(box && CDESC[CM]) box.textContent = CDESC[CM][lang] || CDESC[CM].uz;
+}
 
 function setCM(m, btn) {
   CM = m;
   document.querySelectorAll('#page-cipher .pill').forEach(p=>p.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('blk-key').style.display = ['gamma','vigenere'].includes(m)?'block':'none';
+  document.getElementById('blk-key').style.display = ['gamma','vigenere','aes'].includes(m)?'block':'none';
   document.getElementById('blk-shift').style.display = m==='caesar'?'block':'none';
-  document.getElementById('ci-desc-box').textContent = CDESC[m];
+  const hint = document.getElementById('ci-key-hint');
+  hint.textContent = m==='aes' ? (lang==='ru'?'Минимум 8 символов':lang==='en'?'Minimum 8 characters':'Kamida 8 ta belgi') : '';
+  updateCipherDesc();
 }
 
-function doCipher(mode) {
+async function doCipher(mode) {
   const txt = document.getElementById('ci-in').value;
   const key = document.getElementById('ci-key').value;
   const sh  = parseInt(document.getElementById('ci-shift').value);
   const err = document.getElementById('ci-err');
   err.classList.remove('show');
-  if(!txt.trim()){err.textContent='Matn kiriting!';err.classList.add('show');return;}
-  if(['gamma','vigenere'].includes(CM)&&!key){err.textContent='Kalit kiriting!';err.classList.add('show');return;}
+  if(!txt.trim()){err.textContent=T.no_text;err.classList.add('show');return;}
+  if(['gamma','vigenere','aes'].includes(CM)&&!key){err.textContent=T.no_key;err.classList.add('show');return;}
+  if(CM==='aes'&&key.length<8){err.textContent=(lang==='ru'?'Ключ минимум 8 символов!':lang==='en'?'Key must be at least 8 characters!':'Kalit kamida 8 ta belgi bo\'lsin!');err.classList.add('show');return;}
 
   let r='';
   try {
     if(CM==='gamma')    r = mode==='enc'?gEnc(txt,key):gDec(txt,key);
+    else if(CM==='aes') r = mode==='enc'? await aesEnc(txt,key) : await aesDec(txt,key);
     else if(CM==='caesar') r = mode==='enc'?cEnc(txt,sh):cEnc(txt,26-sh%26);
     else if(CM==='vigenere') r = mode==='enc'?vEnc(txt,key):vDec(txt,key);
-    else if(CM==='base64') r = mode==='enc'?btoa(unescape(encodeURIComponent(txt))):decodeURIComponent(escape(atob(txt)));
+    else if(CM==='base64') r = mode==='enc'?btoa(unescape(encodeURIComponent(txt))):decodeURIComponent(escape(atob(txt.trim())));
     else if(CM==='reverse') r = txt.split('').reverse().join('');
     else if(CM==='binary') r = mode==='enc'
       ? Array.from(txt).map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' ')
       : txt.trim().split(/\s+/).map(b=>String.fromCharCode(parseInt(b,2))).join('');
-  } catch(e){err.textContent='Xato! Usul yoki kalit noto\'g\'ri.';err.classList.add('show');return;}
+  } catch(e){err.textContent=T.wrong_key;err.classList.add('show');return;}
 
   const res=document.getElementById('ci-res');
   res.textContent=r; res.classList.add('show');
   document.getElementById('ci-acts').style.display='flex';
-  toast(mode==='enc'?'Shifrlandi!':'Ochildi!');
+  addHistory(mode==='enc'?'enc':'dec', CM, txt.substring(0,60), r.substring(0,60));
+  toast(mode==='enc'?T.encrypted:T.decrypted);
 }
 
 function swapCI(){
@@ -921,7 +680,7 @@ function swapCI(){
   const t=a.value; a.value=b.textContent; b.textContent=t;
 }
 
-// Gamma
+// Gamma XOR
 function gEnc(t,k){const kb=Array.from(k).map(c=>c.charCodeAt(0));return Array.from(t).map((c,i)=>(c.charCodeAt(0)^kb[i%kb.length]).toString(16).padStart(2,'0')).join('');}
 function gDec(h,k){h=h.trim();if(!/^[0-9a-fA-F]+$/.test(h)||h.length%2!==0)throw 0;const kb=Array.from(k).map(c=>c.charCodeAt(0));let r='';for(let i=0;i<h.length;i+=2)r+=String.fromCharCode(parseInt(h.substr(i,2),16)^kb[(i/2)%kb.length]);return r;}
 // Caesar
@@ -930,7 +689,42 @@ function cEnc(t,s){return t.split('').map(c=>{const cd=c.charCodeAt(0);if(cd>=65
 function vEnc(t,k){k=k.toUpperCase();let r='',j=0;for(let c of t){const cd=c.charCodeAt(0);if(cd>=65&&cd<=90){r+=String.fromCharCode(((cd-65+(k.charCodeAt(j%k.length)-65))%26)+65);j++;}else if(cd>=97&&cd<=122){r+=String.fromCharCode(((cd-97+(k.charCodeAt(j%k.length)-65))%26)+97);j++;}else r+=c;}return r;}
 function vDec(t,k){k=k.toUpperCase();let r='',j=0;for(let c of t){const cd=c.charCodeAt(0);if(cd>=65&&cd<=90){r+=String.fromCharCode(((cd-65-(k.charCodeAt(j%k.length)-65)+26)%26)+65);j++;}else if(cd>=97&&cd<=122){r+=String.fromCharCode(((cd-97-(k.charCodeAt(j%k.length)-65)+26)%26)+97);j++;}else r+=c;}return r;}
 
-// ===== PASSWORD =====
+// ============================================================
+// AES-256 (Web Crypto API)
+// ============================================================
+async function getAESKey(password, salt) {
+  const enc = new TextEncoder();
+  const keyMat = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt, iterations:100000, hash:'SHA-256'},
+    keyMat,
+    {name:'AES-GCM', length:256},
+    false, ['encrypt','decrypt']
+  );
+}
+
+async function aesEnc(text, password) {
+  const enc = new TextEncoder();
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv   = crypto.getRandomValues(new Uint8Array(12));
+  const key  = await getAESKey(password, salt);
+  const cipher = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, enc.encode(text));
+  const buf = new Uint8Array(salt.length + iv.length + cipher.byteLength);
+  buf.set(salt, 0); buf.set(iv, 16); buf.set(new Uint8Array(cipher), 28);
+  return btoa(String.fromCharCode(...buf));
+}
+
+async function aesDec(b64, password) {
+  const buf = Uint8Array.from(atob(b64), c=>c.charCodeAt(0));
+  const salt = buf.slice(0,16), iv = buf.slice(16,28), data = buf.slice(28);
+  const key = await getAESKey(password, salt);
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, data);
+  return new TextDecoder().decode(plain);
+}
+
+// ============================================================
+// PASSWORD
+// ============================================================
 function genPW(){
   const len=parseInt(document.getElementById('pw-len').value);
   let ch='';
@@ -943,286 +737,239 @@ function genPW(){
   const pw=Array.from(arr).map(b=>ch[b%ch.length]).join('');
   document.getElementById('pw-out').textContent=pw;
   chkPW(pw);
+  addHistory('pw', 'password', pw.substring(0,20), '***');
 }
 
 function chkPW(pw){
-  if(!pw){document.getElementById('str-f').style.width='0';document.getElementById('str-t').textContent='Parol kiriting...';document.getElementById('str-t').style.color='var(--muted)';document.getElementById('str-p').textContent='';document.getElementById('str-tips').textContent='';return;}
+  if(!pw){document.getElementById('strf').style.width='0';document.getElementById('strt').textContent=T.enter_pw;document.getElementById('strt').style.color='var(--muted)';document.getElementById('strp').textContent='';document.getElementById('strtips').textContent='';return;}
   let s=0;const tips=[];
-  if(pw.length>=8)s++;else tips.push('Kamida 8 ta belgi');
-  if(pw.length>=12)s++;else if(pw.length>=8)tips.push('12+ belgi yanada kuchli');
+  if(pw.length>=8)s++;else tips.push(lang==='ru'?'Минимум 8 символов':lang==='en'?'At least 8 chars':'Kamida 8 belgi');
+  if(pw.length>=12)s++;else if(pw.length>=8)tips.push(lang==='ru'?'12+ лучше':lang==='en'?'12+ is better':'12+ belgi yaxshiroq');
   if(pw.length>=16)s++;
-  if(/[A-Z]/.test(pw))s++;else tips.push('Katta harf qoshish (A-Z)');
-  if(/[a-z]/.test(pw))s++;else tips.push('Kichik harf qoshish (a-z)');
-  if(/[0-9]/.test(pw))s++;else tips.push('Raqam qoshish (0-9)');
-  if(/[^A-Za-z0-9]/.test(pw))s+=2;else tips.push('Maxsus belgi qoshish (!@#)');
+  if(/[A-Z]/.test(pw))s++;else tips.push(lang==='ru'?'Добавьте заглавные (A-Z)':lang==='en'?'Add uppercase (A-Z)':'Katta harf (A-Z)');
+  if(/[a-z]/.test(pw))s++;else tips.push(lang==='ru'?'Добавьте строчные (a-z)':lang==='en'?'Add lowercase (a-z)':'Kichik harf (a-z)');
+  if(/[0-9]/.test(pw))s++;else tips.push(lang==='ru'?'Добавьте цифры':lang==='en'?'Add numbers':'Raqam qo\'shing');
+  if(/[^A-Za-z0-9]/.test(pw))s+=2;else tips.push(lang==='ru'?'Добавьте символы (!@#)':lang==='en'?'Add symbols (!@#)':'Belgi qo\'shing (!@#)');
   if(pw.length>=20)s++;
   const pct=Math.min(100,Math.round((s/9)*100));
-  const f=document.getElementById('str-f'),t=document.getElementById('str-t'),p=document.getElementById('str-p');
-  f.style.width=pct+'%';p.textContent=pct+'%';
-  if(pct<30){f.style.background='var(--red)';t.style.color='var(--red)';t.textContent='Juda zaif';}
-  else if(pct<50){f.style.background='var(--orange)';t.style.color='var(--orange)';t.textContent='Zaif';}
-  else if(pct<70){f.style.background='var(--yellow)';t.style.color='var(--yellow)';t.textContent='Ortacha';}
-  else if(pct<85){f.style.background='var(--green)';t.style.color='var(--green)';t.textContent='Yaxshi';}
-  else{f.style.background='var(--accent)';t.style.color='var(--accent)';t.textContent='Juda kuchli!';}
-  document.getElementById('str-tips').textContent=tips.length?'Maslahat:\n- '+tips.join('\n- '):'Ajoyib parol!';
+  const f=document.getElementById('strf'),t=document.getElementById('strt'),p=document.getElementById('strp');
+  f.style.width=pct+'%'; p.textContent=pct+'%';
+  let label,color;
+  if(pct<25){label=T.weak;color='var(--red)';}
+  else if(pct<50){label=T.fair;color='var(--orange)';}
+  else if(pct<70){label=T.medium;color='var(--yellow)';}
+  else if(pct<85){label=T.good;color='var(--green)';}
+  else{label=T.strong;color='var(--accent)';}
+  f.style.background=color; t.style.color=color; t.textContent=label;
+  document.getElementById('strtips').textContent=tips.length?(lang==='ru'?'Советы:\n- ':lang==='en'?'Tips:\n- ':'Maslahat:\n- ')+tips.join('\n- '):(lang==='ru'?'Отличный пароль!':lang==='en'?'Great password!':'Ajoyib parol!');
 }
-genPW();
 
-// ===== HASH =====
+// ============================================================
+// HASH
+// ============================================================
 async function genHash(){
   const txt=document.getElementById('h-in').value;
   if(!txt.trim()) return;
   ['md5','sha1','sha256','sha512'].forEach(h=>document.getElementById('hi-'+h).classList.add('show'));
   document.getElementById('hv-md5').textContent=md5(txt);
-  document.getElementById('hv-sha1').textContent=await shaHash('SHA-1',txt);
-  document.getElementById('hv-sha256').textContent=await shaHash('SHA-256',txt);
-  document.getElementById('hv-sha512').textContent=await shaHash('SHA-512',txt);
+  document.getElementById('hv-sha1').textContent=await shaH('SHA-1',txt);
+  document.getElementById('hv-sha256').textContent=await shaH('SHA-256',txt);
+  document.getElementById('hv-sha512').textContent=await shaH('SHA-512',txt);
+  addHistory('hash','MD5/SHA',txt.substring(0,40),'');
 }
-async function shaHash(a,t){const b=await crypto.subtle.digest(a,new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function shaH(a,t){const b=await crypto.subtle.digest(a,new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
 function md5(s){function sa(x,y){var l=(x&0xffff)+(y&0xffff),m=(x>>16)+(y>>16)+(l>>16);return(m<<16)|(l&0xffff);}function br(n,c){return(n<<c)|(n>>>(32-c));}function cm(q,a,b,x,s,t){return sa(br(sa(sa(a,q),sa(x,t)),s),b);}function ff(a,b,c,d,x,s,t){return cm((b&c)|((~b)&d),a,b,x,s,t);}function gg(a,b,c,d,x,s,t){return cm((b&d)|(c&(~d)),a,b,x,s,t);}function hh(a,b,c,d,x,s,t){return cm(b^c^d,a,b,x,s,t);}function ii(a,b,c,d,x,s,t){return cm(c^(b|(~d)),a,b,x,s,t);}function s2b(s){var b={};for(var i=0;i<s.length*8;i+=8)b[i>>5]|=(s.charCodeAt(i/8)&0xff)<<(i%32);return b;}function b2h(b){var h='0123456789abcdef',s='';for(var i=0;i<b.length*4;i++)s+=h.charAt((b[i>>2]>>((i%4)*8+4))&0xf)+h.charAt((b[i>>2]>>((i%4)*8))&0xf);return s;}function core(x,l){x[l>>5]|=0x80<<(l%32);x[(((l+64)>>>9)<<4)+14]=l;var a=1732584193,b=-271733879,c=-1732584194,d=271733878;for(var i=0;i<x.length;i+=16){var oa=a,ob=b,oc=c,od=d;a=ff(a,b,c,d,x[i],7,-680876936);d=ff(d,a,b,c,x[i+1],12,-389564586);c=ff(c,d,a,b,x[i+2],17,606105819);b=ff(b,c,d,a,x[i+3],22,-1044525330);a=ff(a,b,c,d,x[i+4],7,-176418897);d=ff(d,a,b,c,x[i+5],12,1200080426);c=ff(c,d,a,b,x[i+6],17,-1473231341);b=ff(b,c,d,a,x[i+7],22,-45705983);a=ff(a,b,c,d,x[i+8],7,1770035416);d=ff(d,a,b,c,x[i+9],12,-1958414417);c=ff(c,d,a,b,x[i+10],17,-42063);b=ff(b,c,d,a,x[i+11],22,-1990404162);a=ff(a,b,c,d,x[i+12],7,1804603682);d=ff(d,a,b,c,x[i+13],12,-40341101);c=ff(c,d,a,b,x[i+14],17,-1502002290);b=ff(b,c,d,a,x[i+15],22,1236535329);a=gg(a,b,c,d,x[i+1],5,-165796510);d=gg(d,a,b,c,x[i+6],9,-1069501632);c=gg(c,d,a,b,x[i+11],14,643717713);b=gg(b,c,d,a,x[i],20,-373897302);a=gg(a,b,c,d,x[i+5],5,-701558691);d=gg(d,a,b,c,x[i+10],9,38016083);c=gg(c,d,a,b,x[i+15],14,-660478335);b=gg(b,c,d,a,x[i+4],20,-405537848);a=gg(a,b,c,d,x[i+9],5,568446438);d=gg(d,a,b,c,x[i+14],9,-1019803690);c=gg(c,d,a,b,x[i+3],14,-187363961);b=gg(b,c,d,a,x[i+8],20,1163531501);a=gg(a,b,c,d,x[i+13],5,-1444681467);d=gg(d,a,b,c,x[i+2],9,-51403784);c=gg(c,d,a,b,x[i+7],14,1735328473);b=gg(b,c,d,a,x[i+12],20,-1926607734);a=hh(a,b,c,d,x[i+5],4,-378558);d=hh(d,a,b,c,x[i+8],11,-2022574463);c=hh(c,d,a,b,x[i+11],16,1839030562);b=hh(b,c,d,a,x[i+14],23,-35309556);a=hh(a,b,c,d,x[i+1],4,-1530992060);d=hh(d,a,b,c,x[i+4],11,1272893353);c=hh(c,d,a,b,x[i+7],16,-155497632);b=hh(b,c,d,a,x[i+10],23,-1094730640);a=hh(a,b,c,d,x[i+13],4,681279174);d=hh(d,a,b,c,x[i],11,-358537222);c=hh(c,d,a,b,x[i+3],16,-722521979);b=hh(b,c,d,a,x[i+6],23,76029189);a=hh(a,b,c,d,x[i+9],4,-640364487);d=hh(d,a,b,c,x[i+12],11,-421815835);c=hh(c,d,a,b,x[i+15],16,530742520);b=hh(b,c,d,a,x[i+2],23,-995338651);a=ii(a,b,c,d,x[i],6,-198630844);d=ii(d,a,b,c,x[i+7],10,1126891415);c=ii(c,d,a,b,x[i+14],15,-1416354905);b=ii(b,c,d,a,x[i+5],21,-57434055);a=ii(a,b,c,d,x[i+12],6,1700485571);d=ii(d,a,b,c,x[i+3],10,-1894986606);c=ii(c,d,a,b,x[i+10],15,-1051523);b=ii(b,c,d,a,x[i+1],21,-2054922799);a=ii(a,b,c,d,x[i+8],6,1873313359);d=ii(d,a,b,c,x[i+15],10,-30611744);c=ii(c,d,a,b,x[i+6],15,-1560198380);b=ii(b,c,d,a,x[i+13],21,1309151649);a=ii(a,b,c,d,x[i+4],6,-145523070);d=ii(d,a,b,c,x[i+11],10,-1120210379);c=ii(c,d,a,b,x[i+2],15,718787259);b=ii(b,c,d,a,x[i+9],21,-343485551);a=sa(a,oa);b=sa(b,ob);c=sa(c,oc);d=sa(d,od);}return[a,b,c,d];}return b2h(core(s2b(s),s.length*8));}
 
-// ===== STEGO =====
-let hideImgSrc = null;
+// ============================================================
+// QR
+// ============================================================
+let qrFg='#000', qrBg='#fff';
+function setQRC(fg,bg,btn){qrFg=fg;qrBg=bg;document.querySelectorAll('#page-qr .pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');}
 
-function loadHideImg(e) {
-  const file = e.target.files[0];
-  if(!file) return;
-  const nameEl = document.getElementById("hz-img-name");
-  if(nameEl){nameEl.textContent="Yuklandi: "+file.name;nameEl.style.display="block";}
-  const reader = new FileReader();
-  reader.onload = ev => {
-    hideImgSrc = ev.target.result;
-    const prev = document.getElementById("hz-preview");
-    prev.src = hideImgSrc;
-    prev.classList.add("show");
-    toast("Rasm yuklandi!");
-  };
-  reader.readAsDataURL(file);
-}
-function loadHideImg_OLD(e) {
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    hideImgSrc = ev.target.result;
-    const prev = document.getElementById('hz-preview');
-    prev.src = hideImgSrc;
-    prev.classList.add('show');
-    document.getElementById('hz-zone').classList.add('has-img');
-    toast('Rasm yuklandi!');
-  };
-  reader.readAsDataURL(file);
+function genQR(){
+  const text=document.getElementById('qr-in').value.trim();
+  if(!text){toast(T.no_text);return;}
+  const size=parseInt(document.getElementById('qr-size').value);
+  const canvas=document.getElementById('qr-canvas');
+  canvas.width=size; canvas.height=size;
+  const ctx=canvas.getContext('2d');
+  const img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=()=>{ctx.drawImage(img,0,0,size,size);document.getElementById('qr-card').style.display='block';addHistory('qr','QR',text.substring(0,40),'');toast(T.qr_created);};
+  img.onerror=()=>{drawQR(ctx,text,size);document.getElementById('qr-card').style.display='block';toast(T.qr_created);};
+  img.src='https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+'&data='+encodeURIComponent(text)+'&color='+qrFg.replace('#','')+'&bgcolor='+qrBg.replace('#','')+'&format=png&margin=10';
 }
 
-function stegoHide() {
-  const err = document.getElementById('hz-err');
-  err.classList.remove('show');
-  if(!hideImgSrc) { err.textContent='Avval rasm tanlang!'; err.classList.add('show'); return; }
-  const msg = document.getElementById('hz-msg').value;
-  if(!msg.trim()) { err.textContent='Yashiriladigan matn kiriting!'; err.classList.add('show'); return; }
-
-  const img = new Image();
-  img.onload = () => {
-    const canvas = document.getElementById('hz-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = img.width;
-    canvas.height = img.height;
-    ctx.drawImage(img, 0, 0);
-
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const pixels = imgData.data;
-
-    // Encode message length + message in binary
-    const msgBytes = Array.from(msg + '\u0000').map(c => c.charCodeAt(0));
-    const msgBin = msgBytes.map(b => b.toString(2).padStart(8,'0')).join('');
-
-    if(msgBin.length > pixels.length * 0.25) {
-      err.textContent = 'Matn juda uzun! Kichikroq yozing.';
-      err.classList.add('show');
-      return;
-    }
-
-    for(let i = 0; i < msgBin.length; i++) {
-      // Use only R channel (index 0,4,8...) to avoid alpha issues
-      const pixIdx = i * 4;
-      if(pixIdx < pixels.length) {
-        pixels[pixIdx] = (pixels[pixIdx] & 0xFE) | parseInt(msgBin[i]);
-      }
-    }
-
-    ctx.putImageData(imgData, 0, 0);
-    canvas.classList.add('show');
-    document.getElementById('hz-dl').style.display = 'flex';
-    toast('Matn rasmga yashirildi!');
-  };
-  img.onerror = () => {
-    err.textContent = 'Rasm yuklanmadi. Qaytadan urinib ko\'ring.';
-    err.classList.add('show');
-  };
-  img.src = hideImgSrc;
-}
-
-function stegoDownload() {
-  const canvas = document.getElementById('hz-canvas');
-  const a = document.createElement('a');
-  a.download = 'securekit_hidden.png';
-  a.href = canvas.toDataURL('image/png');
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  toast('Rasm yuklanmoqda...');
-}
-
-function stegoRead(e) {
-  const nameEl2 = document.getElementById("rd-img-name");
-  if(e.target.files[0] && nameEl2){nameEl2.textContent="Yuklandi: "+e.target.files[0].name;nameEl2.style.display="block";}
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.getElementById('tmp');
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-
-      const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
-      let bits = '';
-      let result = '';
-      let found = false;
-
-      for(let i = 0; i < pixels.length; i += 4) {
-        bits += (pixels[i] & 1).toString();
-        if(bits.length === 8) {
-          const code = parseInt(bits, 2);
-          if(code === 0) { found = true; break; }
-          result += String.fromCharCode(code);
-          bits = '';
-          if(result.length > 10000) break;
-        }
-      }
-
-      const res = document.getElementById('rd-res');
-      if(found && result.trim()) {
-        res.textContent = result;
-        res.classList.add('show');
-        document.getElementById('rd-zone').classList.add('has-img');
-        toast('Yashirin matn topildi!');
-      } else {
-        res.textContent = 'Bu rasmda yashirin matn topilmadi.';
-        res.classList.add('show');
-      }
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-
-// ===== QR KOD =====
-let qrFg = '#000000';
-let qrBg = '#ffffff';
-
-function setQRColor(fg, bg, btn) {
-  qrFg = fg; qrBg = bg;
-  document.querySelectorAll('#page-stego .pill').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-function genQR() {
-  const text = document.getElementById('qr-input').value.trim();
-  if(!text) { toast('Matn kiriting!'); return; }
-  const size = parseInt(document.getElementById('qr-size').value);
-  
-  // QR code generation using pure JS (simple implementation)
-  const canvas = document.getElementById('qr-canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  
-  // Use QR server API via image
-  const img = new Image();
-  const url = 'https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+'&data='+encodeURIComponent(text)+'&color='+qrFg.replace('#','')+'&bgcolor='+qrBg.replace('#','')+'&format=png&margin=10';
-  
-  img.crossOrigin = 'anonymous';
-  img.onload = () => {
-    ctx.fillStyle = qrBg;
-    ctx.fillRect(0,0,size,size);
-    ctx.drawImage(img, 0, 0, size, size);
-    document.getElementById('qr-card').style.display = 'block';
-    toast('QR kod yaratildi!');
-  };
-  img.onerror = () => {
-    // Fallback: draw simple QR-like pattern manually
-    drawSimpleQR(ctx, text, size, qrFg, qrBg);
-    document.getElementById('qr-card').style.display = 'block';
-    toast('QR kod yaratildi!');
-  };
-  img.src = url;
-}
-
-function drawSimpleQR(ctx, text, size, fg, bg) {
-  // Simple visual QR placeholder when no internet
-  ctx.fillStyle = bg;
-  ctx.fillRect(0,0,size,size);
-  const cells = 21;
-  const cell = Math.floor(size / cells);
-  const pad = Math.floor((size - cells*cell)/2);
-  
-  // Generate pseudo-random pattern from text
-  let hash = 0;
-  for(let i=0;i<text.length;i++) hash = ((hash<<5)-hash)+text.charCodeAt(i);
-  
-  const mat = [];
-  for(let r=0;r<cells;r++){mat[r]=[];for(let c=0;c<cells;c++)mat[r][c]=false;}
-  
-  // Corner squares
+function drawQR(ctx,text,size){
+  ctx.fillStyle=qrBg;ctx.fillRect(0,0,size,size);
+  const cells=25,cell=Math.floor((size-20)/cells),pad=Math.floor((size-cells*cell)/2);
+  let hash=0;for(let i=0;i<text.length;i++)hash=((hash<<5)-hash)+text.charCodeAt(i);
+  const mat=Array.from({length:cells},()=>new Array(cells).fill(false));
   function sq(r,c,s){for(let i=r;i<r+s;i++)for(let j=c;j<c+s;j++)mat[i][j]=true;for(let i=r+1;i<r+s-1;i++)for(let j=c+1;j<c+s-1;j++)mat[i][j]=false;for(let i=r+2;i<r+s-2;i++)for(let j=c+2;j<c+s-2;j++)mat[i][j]=true;}
   sq(0,0,7);sq(0,cells-7,7);sq(cells-7,0,7);
-  
-  // Data modules
-  for(let r=0;r<cells;r++)for(let c=0;c<cells;c++){
-    if(r<8&&(c<8||c>=cells-8))continue;
-    if(r>=cells-8&&c<8)continue;
-    const bit=((hash^(r*cells+c)*2654435761)>>>0)%2===0;
-    if(bit)mat[r][c]=true;
-  }
-  
-  ctx.fillStyle = fg;
-  for(let r=0;r<cells;r++)for(let c=0;c<cells;c++){
-    if(mat[r][c]){ctx.fillRect(pad+c*cell,pad+r*cell,cell,cell);}
-  }
+  for(let r=0;r<cells;r++)for(let c=0;c<cells;c++){if(r<8&&(c<8||c>=cells-8))continue;if(r>=cells-8&&c<8)continue;if(((hash^(r*cells+c)*2654435761)>>>0)%2===0)mat[r][c]=true;}
+  ctx.fillStyle=qrFg;
+  for(let r=0;r<cells;r++)for(let c=0;c<cells;c++)if(mat[r][c])ctx.fillRect(pad+c*cell,pad+r*cell,cell,cell);
 }
 
-function qrDownload() {
-  const canvas = document.getElementById('qr-canvas');
-  const a = document.createElement('a');
-  a.download = 'qr-kod.png';
-  a.href = canvas.toDataURL('image/png');
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  toast('QR kod yuklanmoqda...');
+function qrDownload(){const a=document.createElement('a');a.download='qr.png';a.href=document.getElementById('qr-canvas').toDataURL('image/png');document.body.appendChild(a);a.click();document.body.removeChild(a);}
+
+// ============================================================
+// SAFE NOTES (AES-256)
+// ============================================================
+let notes = JSON.parse(localStorage.getItem('sk_notes')||'[]');
+
+async function saveNote(){
+  const title=document.getElementById('note-title').value.trim();
+  const content=document.getElementById('note-content').value.trim();
+  const key=document.getElementById('note-key').value;
+  const err=document.getElementById('note-err');
+  err.classList.remove('show');
+  if(!title||!content||!key){err.textContent=T.fill_all;err.classList.add('show');return;}
+  if(key.length<4){err.textContent=(lang==='ru'?'Ключ минимум 4 символа':lang==='en'?'Key min 4 chars':'Kalit kamida 4 ta belgi');err.classList.add('show');return;}
+
+  const enc=await aesEnc(content,key);
+  const note={id:Date.now(),title,enc,date:new Date().toLocaleString()};
+  notes.unshift(note);
+  localStorage.setItem('sk_notes',JSON.stringify(notes));
+  document.getElementById('note-title').value='';
+  document.getElementById('note-content').value='';
+  document.getElementById('note-key').value='';
+  renderNotes();
+  addHistory('note','Safe Note',title,'[encrypted]');
+  toast(T.note_saved);
 }
 
-// ===== UTILS =====
-function cpEl(id){ cpText(document.getElementById(id).textContent); }
+function renderNotes(){
+  const list=document.getElementById('notes-list');
+  if(!notes.length){list.innerHTML='<div class="note-empty">'+T.note_empty+'</div>';return;}
+  list.innerHTML=notes.map((n,i)=>`
+    <div class="note-item">
+      <div class="note-top">
+        <div class="note-title">${n.title}</div>
+        <div class="note-date">${n.date}</div>
+      </div>
+      <div class="note-locked" id="note-body-${n.id}">🔒 ${T.locked}</div>
+      <div class="note-actions">
+        <button class="btn-sm" onclick="openNote(${n.id})">${T.open_note}</button>
+        <button class="btn-sm" style="color:var(--red);border-color:var(--red);" onclick="deleteNote(${i})">${T.delete_note}</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function openNote(id){
+  const key=prompt(T.enter_key_to_open);
+  if(!key) return;
+  const note=notes.find(n=>n.id===id);
+  if(!note) return;
+  try {
+    const plain=await aesDec(note.enc,key);
+    const el=document.getElementById('note-body-'+id);
+    if(el){el.textContent=plain;el.style.color='var(--green)';el.style.fontFamily="'JetBrains Mono',monospace";el.style.fontSize='13px';}
+  } catch(e){toast(T.wrong_key);}
+}
+
+function deleteNote(i){
+  if(!confirm(T.confirm_delete)) return;
+  notes.splice(i,1);
+  localStorage.setItem('sk_notes',JSON.stringify(notes));
+  renderNotes();
+  toast(T.note_deleted);
+}
+
+// ============================================================
+// HISTORY
+// ============================================================
+let history = JSON.parse(localStorage.getItem('sk_history')||'[]');
+
+const HTYPE = {
+  enc:{cls:'hb-enc',icon:'🔐'},
+  dec:{cls:'hb-dec',icon:'🔓'},
+  hash:{cls:'hb-hash',icon:'🧮'},
+  pw:{cls:'hb-pw',icon:'🔑'},
+  qr:{cls:'hb-qr',icon:'▦'},
+  note:{cls:'hb-note',icon:'🔒'}
+};
+const HLABEL = {
+  enc:{uz:'Shifrlash',ru:'Шифрование',en:'Encrypt'},
+  dec:{uz:'Ochish',ru:'Расшифровка',en:'Decrypt'},
+  hash:{uz:'Hash',ru:'Hash',en:'Hash'},
+  pw:{uz:'Parol',ru:'Пароль',en:'Password'},
+  qr:{uz:'QR Kod',ru:'QR Код',en:'QR Code'},
+  note:{uz:'Eslatma',ru:'Заметка',en:'Note'}
+};
+
+function addHistory(type, method, input, output){
+  const item={type,method,input,output,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleDateString()};
+  history.unshift(item);
+  if(history.length>50) history.pop();
+  localStorage.setItem('sk_history',JSON.stringify(history));
+}
+
+function renderHistory(){
+  const list=document.getElementById('hist-list');
+  if(!list) return;
+  if(!history.length){list.innerHTML='<div class="hist-empty">'+T.hist_empty+'</div>';return;}
+  list.innerHTML=history.map(h=>{
+    const ht=HTYPE[h.type]||HTYPE.enc;
+    const label=HLABEL[h.type]?HLABEL[h.type][lang]:h.type;
+    return `<div class="hist-item">
+      <div class="hist-top">
+        <span class="hist-badge ${ht.cls}">${ht.icon} ${label}</span>
+        <span class="hist-time">${h.date} ${h.time}</span>
+      </div>
+      <div class="hist-method" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);">${h.method}</div>
+      <div class="hist-prev">${h.input||''}</div>
+      ${h.output?'<div class="hist-prev" style="color:var(--green);margin-top:3px;">→ '+h.output+'</div>':''}
+    </div>`;
+  }).join('');
+}
+
+function clearHistory(){
+  history=[];
+  localStorage.setItem('sk_history',JSON.stringify(history));
+  renderHistory();
+  toast(T.clear_hist);
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function cpEl(id){cpText(document.getElementById(id).textContent);}
 function cpText(t){
   if(!t||t==='-') return;
-  navigator.clipboard.writeText(t).catch(()=>{
-    const el=document.createElement('textarea');el.value=t;
-    document.body.appendChild(el);el.select();
-    document.execCommand('copy');document.body.removeChild(el);
+  navigator.clipboard.writeText(t).catch(()=>{const el=document.createElement('textarea');el.value=t;document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);});
+  toast(T.copied);
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+// ============================================================
+// INIT
+// ============================================================
+(function init(){
+  // Theme
+  const savedTheme=localStorage.getItem('sk_theme')||'';
+  document.body.className=savedTheme;
+  if(savedTheme){
+    document.querySelectorAll('.theme-btn').forEach(b=>{
+      b.classList.remove('active');
+    });
+    const idx={'':0,'theme-blue':1,'theme-purple':2,'theme-green':3,'theme-light':4,'theme-red':5}[savedTheme]??0;
+    const btns=document.querySelectorAll('.theme-btn');
+    if(btns[idx]) btns[idx].classList.add('active');
+  }
+  // Lang
+  const savedLang=localStorage.getItem('sk_lang')||'uz';
+  lang=savedLang; T=LANGS[lang];
+  document.querySelectorAll('.lang-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['uz','ru','en'][i]===lang);
   });
-  toast('Nusxa olindi!');
-}
-function toast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
-}
+  applyLang();
+  genPW();
+  updateCipherDesc();
+  setCM('gamma', document.querySelector('#page-cipher .pill'));
+})();
 </script>
 </body>
 </html>
