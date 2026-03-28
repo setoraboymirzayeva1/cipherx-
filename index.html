@@ -63,8 +63,8 @@ header{background:var(--s1);border-bottom:1px solid var(--border);padding:13px 1
 .bnav-ic{font-size:18px;line-height:1;}
 
 /* Pages */
-.page{display:none;padding:14px;max-width:560px;margin:0 auto;}
-.page.active{display:block;}
+.page{display:none !important;padding:14px;max-width:560px;margin:0 auto;}
+.page.active{display:block !important;}
 .pg-title{font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:2px;}
 .pg-sub{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:16px;}
 
@@ -195,8 +195,8 @@ input[type=range]{flex:1;height:4px;accent-color:var(--accent);background:var(--
 .tc-desc{font-size:11px;color:var(--muted);line-height:1.4;}
 
 /* Toast */
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--s2);border:1px solid var(--accent);color:var(--text);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;transition:transform 0.3s;z-index:999;pointer-events:none;white-space:nowrap;}
-.toast.show{transform:translateX(-50%) translateY(0);}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--s2);border:1px solid var(--accent);color:var(--text);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;transition:transform 0.3s,opacity 0.3s;z-index:999;pointer-events:none;white-space:nowrap;opacity:0;visibility:hidden;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;}
 
 /* Divider */
 .divider{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--muted);font-size:11px;}
@@ -597,12 +597,40 @@ function applyLang() {
 // NAV
 // ============================================================
 function goPage(id, btn) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.bnav').forEach(b=>b.classList.remove('active'));
-  document.getElementById('page-'+id).classList.add('active');
-  if(btn) btn.classList.add('active');
-  if(id==='history') renderHistory();
-  if(id==='notes') renderNotes();
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+    p.style.display = 'none';
+  });
+  // Deactivate all nav buttons
+  document.querySelectorAll('.bnav').forEach(b => b.classList.remove('active'));
+
+  // Show target page
+  const target = document.getElementById('page-' + id);
+  if(target) {
+    target.classList.add('active');
+    target.style.display = 'block';
+  }
+
+  // Activate nav button
+  if(btn) {
+    btn.classList.add('active');
+  } else {
+    // Find matching bnav by onclick attribute
+    document.querySelectorAll('.bnav').forEach(b => {
+      if(b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+        b.classList.add('active');
+      }
+    });
+  }
+
+  if(id === 'history') renderHistory();
+  if(id === 'notes') renderNotes();
+
+  // Scroll to top
+  window.scrollTo(0, 0);
+  // Hide toast immediately on page change
+  hideToast();
 }
 
 // ============================================================
@@ -911,19 +939,28 @@ function renderHistory(){
   const list=document.getElementById('hist-list');
   if(!list) return;
   if(!history.length){list.innerHTML='<div class="hist-empty">'+T.hist_empty+'</div>';return;}
-  list.innerHTML=history.map(h=>{
+  list.innerHTML=history.map((h,i)=>{
     const ht=HTYPE[h.type]||HTYPE.enc;
     const label=HLABEL[h.type]?HLABEL[h.type][lang]:h.type;
-    return `<div class="hist-item">
+    return `<div class="hist-item" id="hist-item-${i}">
       <div class="hist-top">
         <span class="hist-badge ${ht.cls}">${ht.icon} ${label}</span>
-        <span class="hist-time">${h.date} ${h.time}</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="hist-time">${h.date} ${h.time}</span>
+          <button onclick="deleteHistItem(${i})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;padding:0 4px;line-height:1;" title="O'chirish">×</button>
+        </div>
       </div>
       <div class="hist-method" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);">${h.method}</div>
       <div class="hist-prev">${h.input||''}</div>
       ${h.output?'<div class="hist-prev" style="color:var(--green);margin-top:3px;">→ '+h.output+'</div>':''}
     </div>`;
   }).join('');
+}
+
+function deleteHistItem(i){
+  history.splice(i,1);
+  localStorage.setItem('sk_history',JSON.stringify(history));
+  renderHistory();
 }
 
 function clearHistory(){
@@ -942,12 +979,34 @@ function cpText(t){
   navigator.clipboard.writeText(t).catch(()=>{const el=document.createElement('textarea');el.value=t;document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);});
   toast(T.copied);
 }
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+let toastTimer = null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  if(toastTimer) clearTimeout(toastTimer);
+  t.textContent=msg;
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>{t.classList.remove('show');toastTimer=null;},2000);
+}
+function hideToast(){
+  const t=document.getElementById('toast');
+  if(toastTimer){clearTimeout(toastTimer);toastTimer=null;}
+  t.classList.remove('show');
+}
 
 // ============================================================
 // INIT
 // ============================================================
 (function init(){
+  // Explicitly hide all pages on start
+  document.querySelectorAll('.page').forEach(p => {
+    p.style.display = 'none';
+    p.classList.remove('active');
+  });
+  // Show only home
+  const home = document.getElementById('page-home');
+  if(home){ home.classList.add('active'); home.style.display = 'block'; }
+  document.querySelectorAll('.bnav')[0].classList.add('active');
+
   // Theme
   const savedTheme=localStorage.getItem('sk_theme')||'';
   document.body.className=savedTheme;
